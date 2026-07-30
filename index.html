@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengecekan UPS Mingguan - RS Hermina Solo</title>
+    <style>
+        :root {
+            --primary: #2980b9;
+            --primary-dark: #1a5276;
+            --primary-light: #eaf2f8;
+            --accent: #f39c12;
+            --success: #27ae60;
+            --danger: #c0392b;
+            --text-main: #2c3e50;
+            --border-color: #d4e6f1;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f4f8; margin: 0; padding: 20px; color: var(--text-main); }
+        .container { max-width: 680px; margin: auto; background: white; padding: 30px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); }
+        
+        .app-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .app-header h2 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--primary);
+            margin: 0 0 5px 0;
+            font-weight: 700;
+        }
+        .app-header h1 {
+            font-size: 24px;
+            color: var(--primary-dark);
+            margin: 0 0 12px 0;
+            font-weight: 800;
+        }
+        .status-koneksi { 
+            display: inline-block;
+            background: #eafaf1; 
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px; 
+            color: var(--success); 
+            font-weight: 600; 
+            border: 1px solid #d4efdf;
+        }
+        
+        .tab-gedung { display: flex; margin-bottom: 25px; background: #e8f0f8; padding: 4px; border-radius: 10px; gap: 4px; }
+        .tab-btn { flex: 1; padding: 12px; background: transparent; border: none; font-size: 14px; font-weight: 700; cursor: pointer; text-align: center; color: #666; border-radius: 8px; transition: all 0.3s ease; }
+        .tab-btn.active { background: white; color: var(--primary-dark); box-shadow: 0 3px 8px rgba(0,0,0,0.08); }
+
+        .form-group { margin-bottom: 18px; }
+        label { font-weight: 700; display: block; margin-bottom: 6px; font-size: 13px; color: var(--text-main); }
+        input[type="text"], input[type="date"], input[type="time"], input[type="number"], input[type="month"], select, textarea { 
+            width: 100%; padding: 12px 14px; border: 1.5px solid #dcdde1; border-radius: 10px; box-sizing: border-box; font-size: 14px; font-family: inherit; background: #fafbfc; transition: all 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            background: white;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.1);
+        }
+        .row-group { display: flex; gap: 12px; }
+        .row-group > div { flex: 1; }
+
+        .toggle-unlock { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--danger); font-weight: 700; margin-top: 8px; cursor: pointer;}
+        .toggle-unlock input { width: auto; accent-color: var(--danger); }
+
+        /* PILIHAN UNIT UPS ELEGAN (GRID CARD) */
+        .ups-grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .ups-card-option {
+            background: #fafbfc;
+            border: 2px solid #dcdde1;
+            border-radius: 10px;
+            padding: 12px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .ups-card-option:hover { border-color: var(--primary); background: var(--primary-light); }
+        .ups-card-option.selected { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 4px 12px rgba(41, 128, 185, 0.2); }
+        .ups-card-option.checked-done { background: #eafaf1; border-color: #a9dfbf; opacity: 0.8; }
+        .ups-card-title { font-size: 13px; font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; }
+        .ups-card-badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #e0e0e0; color: #555; }
+        .ups-card-option.selected .ups-card-badge { background: var(--primary); color: white; }
+        .ups-card-option.checked-done .ups-card-badge { background: var(--success); color: white; }
+
+        /* UPLOAD FOTO ELEGAN */
+        .photo-mode-selector { display: flex; gap: 10px; margin-bottom: 10px; }
+        .photo-mode-btn {
+            flex: 1; padding: 8px; background: #f1f4f8; border: 1.5px solid #dcdde1; border-radius: 8px;
+            font-size: 12px; font-weight: 700; color: #555; cursor: pointer; text-align: center; transition: 0.2s;
+        }
+        .photo-mode-btn.active { background: var(--primary-light); color: var(--primary-dark); border-color: var(--primary); }
+
+        .upload-dropzone {
+            border: 2px dashed #b2bec3; border-radius: 12px; padding: 20px; text-align: center; background: #fafbfc; cursor: pointer; transition: 0.2s; position: relative;
+        }
+        .upload-dropzone:hover { border-color: var(--primary); background: var(--primary-light); }
+        .upload-dropzone input[type="file"] { position: absolute; width: 100%; height: 100%; top: 0; left: 0; opacity: 0; cursor: pointer; }
+        .upload-icon { font-size: 28px; color: var(--primary); margin-bottom: 5px; }
+        .upload-text { font-size: 13px; font-weight: 600; color: #555; }
+        .upload-subtext { font-size: 11px; color: #888; margin-top: 2px; }
+
+        .preview-container {
+            display: none; margin-top: 10px; position: relative; border-radius: 10px; overflow: hidden; border: 1px solid #ddd; max-height: 200px; background: #000; text-align: center;
+        }
+        .preview-container img { max-width: 100%; max-height: 190px; object-fit: contain; }
+        .btn-remove-foto {
+            position: absolute; top: 8px; right: 8px; background: rgba(192, 57, 43, 0.85); color: white; border: none; border-radius: 50%; width: 28px; height: 28px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px;
+        }
+
+        .phase-box { background-color: var(--primary-light); padding: 18px; border-radius: 12px; border: 1.5px solid var(--border-color); margin-bottom: 18px; display: none; }
+        .phase-title { color: var(--primary-dark); font-weight: 800; margin-top: 0; margin-bottom: 12px; text-align: center; font-size: 13px; }
+
+        button.btn-submit { width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 10px; font-size: 15px; cursor: pointer; font-weight: 800; margin-top: 12px; box-shadow: 0 4px 12px rgba(41, 128, 185, 0.3); transition: 0.2s;}
+        button.btn-submit:hover { background: var(--primary-dark); transform: translateY(-1px); }
+        button:disabled { background: #bdc3c7; cursor: not-allowed; box-shadow: none; }
+        
+        .action-box { background: #ebf5fb; padding: 20px; border-radius: 12px; margin-bottom: 25px; border: 1.5px solid var(--border-color); margin-top: 30px;}
+        .btn-pdf { background: var(--primary-dark); margin-top: 10px; width: 100%; padding: 12px; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .btn-pdf:hover { background: #143d59; }
+
+        /* STATUS MINGGUAN (BERSIH) */
+        .status-mingguan-box { background: white; border: 1.5px solid var(--border-color); padding: 20px; border-radius: 14px; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .status-mingguan-box h4 { margin-top: 0; margin-bottom: 15px; color: var(--primary-dark); text-align: center; font-size: 15px; border-bottom: 1.5px solid #f0f4f8; padding-bottom: 10px; font-weight: 800;}
+        .grid-status { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+        
+        .badge-elegan-bersih { 
+            padding: 10px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; text-align: center; border: 1.5px solid #e0e0e0; display: flex; align-items: center; justify-content: space-between; background: #fafbfc;
+        }
+        .badge-elegan-bersih.sudah { background: #eafaf1; color: var(--success); border-color: #a9dfbf; }
+        .badge-elegan-bersih.belum { background: #fdf2e9; color: var(--danger); border-color: #f5cba7; }
+
+        .week-header { background: var(--primary-dark); color: white; padding: 12px 16px; border-radius: 10px; margin-top: 25px; margin-bottom: 12px; font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+        
+        /* KARTU RIWAYAT DETAIL ELEGAN & KOMPLIT (DENGAN THUMBNAIL FOTO) */
+        .history-card { border: 1.5px solid var(--border-color); padding: 16px; border-radius: 12px; margin-bottom: 14px; background: white; font-size: 13px; box-shadow: 0 3px 10px rgba(0,0,0,0.03); }
+        .history-header { display: flex; justify-content: space-between; font-weight: 800; border-bottom: 1.5px solid #f0f4f8; padding-bottom: 8px; margin-bottom: 10px; color: var(--primary-dark); font-size: 14px;}
+        
+        .history-card-body { display: flex; gap: 15px; align-items: flex-start; }
+        .history-info { flex: 1; }
+        .history-thumb { width: 90px; height: 90px; border-radius: 8px; object-fit: cover; border: 1.5px solid #ddd; cursor: pointer; transition: 0.2s; box-shadow: 0 2px 6px rgba(0,0,0,0.08); flex-shrink: 0; }
+        .history-thumb:hover { opacity: 0.85; transform: scale(1.04); }
+
+        .history-grid-detail { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px; }
+        @media(min-width: 450px) {
+            .history-grid-detail { grid-template-columns: 1fr 1fr; }
+        }
+        .history-item-box { background: #f8fafc; padding: 10px 12px; border-radius: 10px; border: 1px solid #e2e8f0; font-size: 12px; }
+        .history-item-box span { display: block; color: #64748b; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 2px; }
+        .history-item-box strong { color: var(--text-main); font-size: 13px; font-weight: 700; }
+
+        .loading-text { text-align: center; color: #7f8c8d; font-style: italic; }
+
+        #printArea { display: none; }
+        
+        @media print {
+            body { background: white; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .container { display: none; } 
+            #printArea { display: block !important; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #222222; width: 100% !important; box-sizing: border-box; }
+            #printArea h2 { text-align: center; color: #1a5276 !important; margin: 0 0 1px 0; font-size: 12px; font-weight: 700; }
+            #printSubtitle { text-align: center; font-style: italic; color: #555555 !important; margin: 0 0 5px 0; font-size: 9px; }
+            #printArea table { width: 100% !important; border-collapse: collapse !important; border-spacing: 0 !important; border: 1.5px solid #1a5276 !important; margin-top: 0; }
+            #printArea th { background-color: #1a5276 !important; color: #ffffff !important; padding: 0 2px; font-size: 8px; text-transform: uppercase; border: 1px solid #1a5276 !important; text-align: center; font-weight: bold; height: 9mm !important; }
+            #printArea td { padding: 0 3px; font-size: 8px; text-align: center; border: 1px solid #888888 !important; vertical-align: middle; height: 11mm !important; line-height: 1.2; overflow: hidden; }
+            #printArea tbody tr.row-minggu td.week-cell { background-color: #eaf2f8 !important; font-weight: bold; color: #1a5276 !important; }
+            #printArea tbody tr:nth-child(even) { background-color: #f4f9fd !important; }
+            #printArea img { max-height: 8mm !important; max-width: 100%; object-fit: contain; display: block; margin: auto; }
+            @page { size: A4 portrait; margin: 8mm 6mm; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="app-header">
+        <h2>RS Hermina Solo</h2>
+        <h1>Pengecekan UPS Mingguan</h1>
+        <div class="status-koneksi" id="statusInfo">Mengambil data dari server... 🔄</div>
+    </div>
+    
+    <div class="tab-gedung">
+        <button type="button" class="tab-btn active" id="btnGdLama" onclick="pilihGedung('Gedung Lama')">Gedung Lama (4 UPS)</button>
+        <button type="button" class="tab-btn" id="btnGdBaru" onclick="pilihGedung('Gedung Baru')">Gedung Baru (ICU/NICU)</button>
+    </div>
+
+    <form id="formPanel">
+        <div class="row-group">
+            <div class="form-group">
+                <label>Tanggal Pemeriksaan</label>
+                <input type="date" id="tanggal" required onchange="updateUpsOptions()">
+            </div>
+            <div class="form-group">
+                <label>Jam Pemeriksaan</label>
+                <input type="time" id="jam" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Nama Teknisi (Petugas)</label>
+            <input type="text" id="teknisi" placeholder="Masukkan nama Anda..." required>
+        </div>
+
+        <div class="form-group">
+            <label>Pilih Unit UPS yang Dicek</label>
+            <div id="upsGridContainer" class="ups-grid-container"></div>
+            <input type="hidden" id="namaUps" required>
+            <label class="toggle-unlock">
+                <input type="checkbox" id="chkUnlock" onchange="updateUpsOptions()"> 
+                🔓 Tampilkan Semua UPS (Jika Ingin Cek Ulang/Ada Kendala)
+            </label>
+        </div>
+
+        <div class="phase-box" id="box3Phase">
+            <p class="phase-title">⚡ Masukkan Data Pemakaian (%) - 3 Phase</p>
+            <div class="row-group">
+                <div class="form-group">
+                    <label>Beban R (%)</label>
+                    <input type="number" step="0.1" id="bebanR3" placeholder="R">
+                </div>
+                <div class="form-group">
+                    <label>Beban S (%)</label>
+                    <input type="number" step="0.1" id="bebanS" placeholder="S">
+                </div>
+                <div class="form-group">
+                    <label>Beban T (%)</label>
+                    <input type="number" step="0.1" id="bebanT" placeholder="T">
+                </div>
+            </div>
+        </div>
+
+        <div class="phase-box" id="box1Phase">
+            <p class="phase-title">⚡ Masukkan Data Pemakaian (%) - 1 Phase</p>
+            <div class="form-group">
+                <label>Total Beban (%)</label>
+                <input type="number" step="0.1" id="beban1" placeholder="Masukkan % Pemakaian">
+            </div>
+        </div>
+
+        <div class="row-group">
+            <div class="form-group">
+                <label>Suhu UPS (°C)</label>
+                <input type="number" step="0.1" id="suhuUps" required>
+            </div>
+            <div class="form-group">
+                <label>Suhu Ruangan (°C)</label>
+                <input type="number" step="0.1" id="suhuRuangan" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Kondisi Ruangan</label>
+            <select id="kondisiRuangan" required>
+                <option value="Bersih & Aman">Bersih & Aman</option>
+                <option value="Kotor / Berdebu">Kotor / Berdebu</option>
+                <option value="Panas / AC Bermasalah">Panas / AC Bermasalah</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Keterangan / Kendala (Opsional)</label>
+            <textarea id="keterangan" rows="2" placeholder="Tuliskan temuan atau kendala (jika ada)..."></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label>Bukti Foto Unit UPS</label>
+            <div class="photo-mode-selector">
+                <button type="button" class="photo-mode-btn active" id="btnModeKamera" onclick="setPhotoSource('kamera')">📸 Kamera Langsung</button>
+                <button type="button" class="photo-mode-btn" id="btnModeGaleri" onclick="setPhotoSource('galeri')">📁 Pilih Galeri</button>
+            </div>
+            
+            <div class="upload-dropzone" id="dropzoneBox">
+                <div class="upload-icon">📷</div>
+                <div class="upload-text" id="dropzoneText">Ketuk untuk Ambil Foto UPS</div>
+                <div class="upload-subtext">Mendukung kamera langsung atau unggah file</div>
+                <input type="file" id="foto" accept="image/*" capture="environment" required onchange="previewImage(this)">
+            </div>
+
+            <div class="preview-container" id="previewContainer">
+                <button type="button" class="btn-remove-foto" onclick="resetFoto()" title="Hapus Foto">×</button>
+                <img id="imgPreview" src="" alt="Pratinjau Foto">
+            </div>
+        </div>
+        
+        <button type="submit" class="btn-submit" id="btnSubmit">🚀 Simpan Data Pengecekan UPS</button>
+    </form>
+
+    <div class="action-box">
+        <label id="labelFilterBulan">Unduh Laporan PDF - Gedung Lama</label>
+        <input type="month" id="filterBulan">
+        <button class="btn-pdf" onclick="printPDF()">🖨️ Cetak / Simpan PDF Bulanan</button>
+    </div>
+    
+    <h3 style="color: var(--primary-dark); text-align: center; margin-top: 30px; font-weight: 800;">Riwayat Pengecekan UPS</h3>
+    <div id="historyContainer">
+        <p class="loading-text">Sedang memuat data riwayat...</p>
+    </div>
+</div>
+
+<div id="printArea">
+    <div>
+        <h2>RS HERMINA SOLO</h2>
+        <h2 id="printTitleHeader">LAPORAN PEMERIKSAAN UPS MINGGUAN - GEDUNG LAMA</h2>
+        <p id="printSubtitle">Bulan: -</p>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 10%;">Periode</th>
+                <th style="width: 15%;">Nama Unit UPS</th>
+                <th style="width: 10%;">Tgl & Jam</th>
+                <th style="width: 10%;">Teknisi</th>
+                <th style="width: 13%;">Beban (%)<br><small>R / S / T</small></th>
+                <th style="width: 7%;">Suhu UPS</th>
+                <th style="width: 7%;">Suhu Rgn</th>
+                <th style="width: 10%;">Kondisi Ruangan</th>
+                <th style="width: 10%;">Ket</th>
+                <th style="width: 8%;">Foto</th>
+            </tr>
+        </thead>
+        <tbody id="printTableBody"></tbody>
+    </table>
+</div>
+
+<script>
+    // ⬇️ MASUKKAN URL GOOGLE SCRIPT ANDA DI SINI ⬇️
+    const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycby9VgBS68KP2nuGQiucSWt_B0dVVLFAg_tE_Ag7t0NchEGM5LvC7ufBhf5nofKBZ5c3/exec";
+    
+    let globalData = [];
+    let activeGedung = "Gedung Lama"; 
+    let currentPhase = 3;
+    let daftarSudahDicek = [];
+    let base64Compressed = "";
+    let selectedUpsName = "";
+    let upsPhases = {};
+
+    const masterUPS = {
+        "Gedung Lama": [
+            { name: "UPS RADIOLOGI 80 KVA", phase: 3 },
+            { name: "UPS OK 20 KVA", phase: 3 },
+            { name: "UPS SERVER 10 KVA", phase: 1 },
+            { name: "UPS KTK 10 KVA", phase: 1 }
+        ],
+        "Gedung Baru": [
+            { name: "UPS ICU/NICU 60 KVA", phase: 3 }
+        ]
+    };
+
+    document.getElementById('tanggal').valueAsDate = new Date();
+    const now = new Date();
+    document.getElementById('jam').value = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+    document.getElementById('filterBulan').value = now.getFullYear() + '-' + (now.getMonth() + 1).toString().padStart(2, '0');
+
+    function setPhotoSource(mode) {
+        const inputFoto = document.getElementById('foto');
+        const btnKamera = document.getElementById('btnModeKamera');
+        const btnGaleri = document.getElementById('btnModeGaleri');
+        const dropzoneText = document.getElementById('dropzoneText');
+
+        if (mode === 'kamera') {
+            inputFoto.setAttribute('capture', 'environment');
+            btnKamera.classList.add('active');
+            btnGaleri.classList.remove('active');
+            dropzoneText.innerText = "Ketuk untuk Ambil Foto Langsung";
+        } else {
+            inputFoto.removeAttribute('capture');
+            btnGaleri.classList.add('active');
+            btnKamera.classList.remove('active');
+            dropzoneText.innerText = "Ketuk untuk Pilih Foto dari Galeri";
+        }
+    }
+
+    function previewImage(input) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = 400; 
+                    canvas.height = (img.height / img.width) * 400;
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    base64Compressed = canvas.toDataURL('image/jpeg', 0.6);
+
+                    document.getElementById('imgPreview').src = base64Compressed;
+                    document.getElementById('dropzoneBox').style.display = 'none';
+                    document.getElementById('previewContainer').style.display = 'block';
+                };
+                img.src = e.target.result;
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function resetFoto() {
+        document.getElementById('foto').value = '';
+        base64Compressed = '';
+        document.getElementById('previewContainer').style.display = 'none';
+        document.getElementById('dropzoneBox').style.display = 'block';
+    }
+
+    function getWeekPeriode(tglDb) {
+        if (!tglDb) return "-";
+        let y, m, d;
+        if (tglDb.includes('T')) tglDb = tglDb.split('T')[0];
+        if (tglDb.includes('-')) {
+            let p = tglDb.split('-');
+            y = parseInt(p[0]); m = parseInt(p[1])-1; d = parseInt(p[2]);
+        } else return tglDb;
+        
+        let dateObj = new Date(y, m, d);
+        let day = dateObj.getDay(); 
+        let start = new Date(dateObj); start.setDate(dateObj.getDate() - day); 
+        let end = new Date(start); end.setDate(end.getDate() + 6); 
+        
+        let fmt = (dt) => `${dt.getDate().toString().padStart(2,'0')}/${(dt.getMonth()+1).toString().padStart(2,'0')}/${dt.getFullYear()}`;
+        return `${fmt(start)} s/d ${fmt(end)}`;
+    }
+
+    function formatTglSimpel(tglDb) {
+        if (!tglDb) return "-";
+        if (tglDb.includes('T')) tglDb = tglDb.split('T')[0];
+        if (tglDb.includes('-')) {
+            const parts = tglDb.split('-');
+            if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+        return tglDb;
+    }
+
+    function formatJamSimpel(jamDb) {
+        if (!jamDb) return "-";
+        if (jamDb.includes('T') || jamDb.includes('1899')) {
+            const dateObj = new Date(jamDb);
+            return `${dateObj.getHours().toString().padStart(2, '0')}:${dateObj.getMinutes().toString().padStart(2, '0')}`;
+        }
+        if (jamDb.split(':').length === 3) {
+            const parts = jamDb.split(':');
+            return `${parts[0]}:${parts[1]}`;
+        }
+        return jamDb;
+    }
+
+    function perbaruiDaftarSudahDicek() {
+        const inputTgl = document.getElementById('tanggal').value;
+        const periodeDipilih = getWeekPeriode(inputTgl);
+        
+        let dataMingguIni = globalData.filter(item => 
+            item.gedung === activeGedung && 
+            getWeekPeriode(item.tanggal) === periodeDipilih
+        );
+        
+        daftarSudahDicek = dataMingguIni.map(d => d.namaUps);
+    }
+
+    function updateUpsOptions() {
+        perbaruiDaftarSudahDicek();
+
+        const gridContainer = document.getElementById('upsGridContainer');
+        const unlockChk = document.getElementById('chkUnlock').checked;
+        gridContainer.innerHTML = '';
+        
+        let daftarUps = masterUPS[activeGedung];
+        let firstAvailable = "";
+        let adaSisa = false;
+
+        upsPhases = {};
+
+        daftarUps.forEach(ups => {
+            upsPhases[ups.name] = ups.phase;
+            let isDone = daftarSudahDicek.includes(ups.name);
+
+            if (!unlockChk && isDone) {
+                return; 
+            }
+            
+            adaSisa = true;
+            if (!firstAvailable) firstAvailable = ups.name;
+
+            let card = document.createElement('div');
+            let cardClass = "ups-card-option";
+            if (isDone) cardClass += " checked-done";
+            if (selectedUpsName === ups.name) cardClass += " selected";
+            
+            card.className = cardClass;
+            card.innerHTML = `
+                <div class="ups-card-title">${ups.name.replace('UPS ', '')}</div>
+                <div class="ups-card-badge">${isDone ? '✅ Selesai' : ups.phase + ' Phase'}</div>
+            `;
+            
+            card.onclick = function() {
+                selectUpsCard(ups.name, ups.phase);
+            };
+
+            gridContainer.appendChild(card);
+        });
+
+        if (!adaSisa && !unlockChk) {
+            gridContainer.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: var(--success); font-weight: bold; padding: 10px;">✅ Semua UPS Telah Selesai Dicek Minggu Ini!</div>`;
+            document.getElementById('namaUps').value = "";
+            document.getElementById('btnSubmit').disabled = true;
+            document.getElementById('box3Phase').style.display = 'none';
+            document.getElementById('box1Phase').style.display = 'none';
+        } else {
+            document.getElementById('btnSubmit').disabled = false;
+            if (!selectedUpsName || (!unlockChk && daftarSudahDicek.includes(selectedUpsName))) {
+                selectUpsCard(firstAvailable, upsPhases[firstAvailable]);
+            } else {
+                selectUpsCard(selectedUpsName, upsPhases[selectedUpsName]);
+            }
+        }
+    }
+
+    function selectUpsCard(name, phase) {
+        selectedUpsName = name;
+        document.getElementById('namaUps').value = name;
+        currentPhase = phase;
+
+        const cards = document.querySelectorAll('.ups-card-option');
+        cards.forEach(c => {
+            if (c.innerText.includes(name.replace('UPS ', ''))) {
+                c.classList.add('selected');
+            } else {
+                c.classList.remove('selected');
+            }
+        });
+
+        const box3 = document.getElementById('box3Phase');
+        const box1 = document.getElementById('box1Phase');
+        
+        if(phase === 3) {
+            box3.style.display = 'block';
+            box1.style.display = 'none';
+            document.getElementById('bebanR3').required = true;
+            document.getElementById('bebanS').required = true;
+            document.getElementById('bebanT').required = true;
+            document.getElementById('beban1').required = false;
+        } else {
+            box3.style.display = 'none';
+            box1.style.display = 'block';
+            document.getElementById('bebanR3').required = false;
+            document.getElementById('bebanS').required = false;
+            document.getElementById('bebanT').required = false;
+            document.getElementById('beban1').required = true;
+        }
+    }
+
+    function pilihGedung(gedung) {
+        activeGedung = gedung;
+        document.getElementById('btnGdLama').className = gedung === "Gedung Lama" ? "tab-btn active" : "tab-btn";
+        document.getElementById('btnGdBaru').className = gedung === "Gedung Baru" ? "tab-btn active" : "tab-btn";
+        document.getElementById('labelFilterBulan').innerText = `Unduh Laporan PDF - ${gedung}`;
+        
+        document.getElementById('chkUnlock').checked = false; 
+        selectedUpsName = "";
+        updateUpsOptions();
+        renderHistory();
+    }
+
+    function loadDataFromServer() {
+        if(URL_GOOGLE_SCRIPT === "GANTI_DENGAN_URL_ANDA_DI_SINI") {
+            document.getElementById('statusInfo').innerText = "⚠️ URL Google Script Belum Dimasukkan!";
+            document.getElementById('statusInfo').style.color = "red";
+            return;
+        }
+
+        fetch(URL_GOOGLE_SCRIPT)
+            .then(response => response.json())
+            .then(data => {
+                globalData = data;
+                updateUpsOptions();
+                renderHistory();
+                document.getElementById('statusInfo').innerText = "✔️ Terhubung dengan Server (Google Sheets)";
+            })
+            .catch(error => {
+                document.getElementById('statusInfo').innerText = "❌ Gagal memuat data. Cek koneksi internet.";
+                document.getElementById('statusInfo').style.color = "red";
+            });
+    }
+
+    function renderHistory() {
+        const container = document.getElementById('historyContainer');
+        container.innerHTML = '';
+        
+        let filteredByGedung = globalData.filter(item => item.gedung === activeGedung);
+        filteredByGedung.forEach(item => item.periode = getWeekPeriode(item.tanggal));
+
+        const todayStr = new Date().toISOString().split('T')[0]; 
+        const periodeMingguIni = getWeekPeriode(todayStr);
+        const dataMingguIni = filteredByGedung.filter(item => item.periode === periodeMingguIni);
+        
+        const listTargetUps = masterUPS[activeGedung];
+        
+        let htmlStatus = `
+            <div class="status-mingguan-box">
+                <h4>📊 Status Pengecekan Minggu Ini<br><small style="font-weight:normal; color:#555;">(Periode: ${periodeMingguIni})</small></h4>
+                <div class="grid-status">
+        `;
+        
+        listTargetUps.forEach(ups => {
+            let matchedData = dataMingguIni.find(d => d.namaUps === ups.name);
+            let isChecked = !!matchedData;
+            let badgeClass = isChecked ? "sudah" : "belum";
+            let statusText = isChecked ? "Selesai" : "Belum Dicek";
+            let icon = isChecked ? "✅" : "⏳";
+
+            htmlStatus += `
+                <div class="badge-elegan-bersih ${badgeClass}">
+                    <span>${icon} <b>${ups.name.replace('UPS ', '')}</b></span>
+                    <span style="font-size:10px; font-weight:700;">${statusText}</span>
+                </div>
+            `;
+        });
+        htmlStatus += `</div></div>`;
+        container.innerHTML += htmlStatus;
+
+        if(filteredByGedung.length === 0) {
+            container.innerHTML += `<p class="loading-text">Belum ada riwayat pengecekan untuk ${activeGedung}.</p>`;
+            return;
+        }
+
+        filteredByGedung.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+        
+        const groupedData = {};
+        const orderedPeriods = [];
+
+        filteredByGedung.forEach(item => {
+            if(!groupedData[item.periode]) {
+                groupedData[item.periode] = [];
+                orderedPeriods.push(item.periode);
+            }
+            groupedData[item.periode].push(item);
+        });
+
+        orderedPeriods.slice(0, 5).forEach(periode => {
+            let itemsInWeek = groupedData[periode];
+            container.innerHTML += `
+                <div class="week-header">
+                    <span>📅 Periode: ${periode}</span>
+                    <span style="font-size: 11px; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 6px;">${itemsInWeek.length}/${listTargetUps.length} Unit Selesai</span>
+                </div>
+            `;
+
+            itemsInWeek.forEach(item => {
+                let tglSimpel = formatTglSimpel(item.tanggal);
+                let jamSimpel = formatJamSimpel(item.jam);
+                
+                let bebanHtml = "";
+                if (item.bebanS && item.bebanS !== "-") {
+                    bebanHtml = `R: <strong>${item.bebanR}%</strong> | S: <strong>${item.bebanS}%</strong> | T: <strong>${item.bebanT}%</strong>`;
+                } else {
+                    bebanHtml = `Total Beban: <strong>${item.bebanR}%</strong>`;
+                }
+
+                let imgElement = item.foto ? `<img src="${item.foto}" class="history-thumb" alt="Foto" onclick="window.open('${item.foto}')" title="Ketuk untuk perbesar foto">` : `<span style="font-size:11px; color:#aaa; font-style:italic;">Tanpa Foto</span>`;
+
+                container.innerHTML += `
+                    <div class="history-card">
+                        <div class="history-header">
+                            <span>⚡ ${item.namaUps}</span>
+                            <span style="font-weight:normal; font-size:12px; color:#555;">${tglSimpel} - ${jamSimpel} WIB</span>
+                        </div>
+                        
+                        <div class="history-card-body">
+                            <div class="history-info">
+                                <div style="font-size: 12px; color: var(--primary); margin-bottom: 8px;">👨‍🔧 Teknisi: <b>${item.teknisi || '-'}</b></div>
+                                
+                                <div class="history-grid-detail">
+                                    <div class="history-item-box">
+                                        <span>Pemakaian Beban</span>
+                                        <strong>${bebanHtml}</strong>
+                                    </div>
+                                    <div class="history-item-box">
+                                        <span>Suhu Operasional</span>
+                                        <strong>UPS: ${item.suhuUps}°C | Rgn: ${item.suhuRuangan}°C</strong>
+                                    </div>
+                                    <div class="history-item-box" style="grid-column: 1 / -1;">
+                                        <span>Kondisi Ruangan</span>
+                                        <strong>${item.kondisiRuangan}</strong>
+                                    </div>
+                                </div>
+
+                                ${item.keterangan ? `<div style="color: var(--danger); background: #fadbd8; padding: 6px 10px; border-radius: 6px; font-weight: 600; font-size:11px;">⚠️ Kendala: ${item.keterangan}</div>` : ''}
+                            </div>
+                            <div>
+                                ${imgElement}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        });
+    }
+
+    document.getElementById('formPanel').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if(!base64Compressed) {
+            return alert('Harap ambil atau unggah bukti foto terlebih dahulu!');
+        }
+
+        let upsTarget = document.getElementById('namaUps').value;
+        if(!upsTarget) {
+            return alert('Silakan pilih unit UPS terlebih dahulu!');
+        }
+
+        let bebanR, bebanS, bebanT;
+        if(currentPhase === 3) {
+            bebanR = document.getElementById('bebanR3').value;
+            bebanS = document.getElementById('bebanS').value;
+            bebanT = document.getElementById('bebanT').value;
+        } else {
+            bebanR = document.getElementById('beban1').value;
+            bebanS = "-";
+            bebanT = "-";
+        }
+
+        const btn = document.getElementById('btnSubmit');
+        btn.innerText = "⏳ Sedang mengirim data...";
+        btn.disabled = true;
+
+        const data = {
+            gedung: activeGedung,
+            tanggal: document.getElementById('tanggal').value,
+            jam: document.getElementById('jam').value,
+            teknisi: document.getElementById('teknisi').value,
+            namaUps: upsTarget,
+            bebanR: bebanR,
+            bebanS: bebanS,
+            bebanT: bebanT,
+            suhuUps: document.getElementById('suhuUps').value,
+            suhuRuangan: document.getElementById('suhuRuangan').value,
+            kondisiRuangan: document.getElementById('kondisiRuangan').value,
+            keterangan: document.getElementById('keterangan').value,
+            foto: base64Compressed
+        };
+
+        fetch(URL_GOOGLE_SCRIPT, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: JSON.stringify(data)
+        })
+        .then(() => {
+            alert(`Berhasil! Data Pengecekan UPS ${activeGedung} tersimpan.`);
+            document.getElementById('formPanel').reset();
+            document.getElementById('tanggal').valueAsDate = new Date();
+            document.getElementById('chkUnlock').checked = false;
+            selectedUpsName = "";
+            resetFoto();
+            setPhotoSource('kamera');
+            btn.innerText = "🚀 Simpan Data Pengecekan UPS";
+            btn.disabled = false;
+            
+            document.getElementById('historyContainer').innerHTML = '<p class="loading-text">Memperbarui riwayat dari server...</p>';
+            setTimeout(loadDataFromServer, 2000); 
+        })
+        .catch(error => {
+            alert('Gagal mengirim data. Pastikan ada sinyal internet.');
+            btn.innerText = "🚀 Simpan Data Pengecekan UPS";
+            btn.disabled = false;
+        });
+    });
+
+    function printPDF() {
+        const filterBulan = document.getElementById('filterBulan').value; 
+        if(!filterBulan) return alert('Pilih bulan terlebih dahulu!');
+        
+        const [tahun, bulan] = filterBulan.split('-');
+        const namaBulan = new Date(tahun, bulan - 1).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
+        
+        document.getElementById('printTitleHeader').innerText = `LAPORAN PEMERIKSAAN UPS MINGGUAN - ${activeGedung.toUpperCase()}`;
+        document.getElementById('printSubtitle').innerText = `Periode Bulan: ${namaBulan}`;
+
+        let filteredData = globalData.filter(item => item.gedung === activeGedung && item.tanggal && item.tanggal.startsWith(filterBulan));
+        const listUPS = masterUPS[activeGedung];
+        
+        let weeks = [];
+        let dateCursor = new Date(tahun, bulan - 1, 1);
+        let lastDayOfMonth = new Date(tahun, bulan, 0).getDate();
+
+        let weekCounter = 1;
+        while (dateCursor.getDate() <= lastDayOfMonth) {
+            let startDay = dateCursor.getDate();
+            
+            let tempDate = new Date(dateCursor);
+            while (tempDate.getDay() !== 6 && tempDate.getDate() < lastDayOfMonth && tempDate.getMonth() === parseInt(bulan) - 1) {
+                tempDate.setDate(tempDate.getDate() + 1);
+            }
+            let endDay = tempDate.getDate();
+
+            weeks.push({
+                name: `Minggu ${weekCounter}`,
+                start: startDay,
+                end: endDay
+            });
+
+            weekCounter++;
+            dateCursor = new Date(tahun, bulan - 1, endDay + 1);
+            if (dateCursor.getMonth() !== parseInt(bulan) - 1) break;
+        }
+
+        const tbody = document.getElementById('printTableBody');
+        tbody.innerHTML = '';
+
+        weeks.forEach(week => {
+            listUPS.forEach((ups, index) => {
+                let dataMingguIni = filteredData.filter(item => {
+                    if (item.namaUps !== ups.name) return false;
+                    let day = parseInt(item.tanggal.split('-')[2]);
+                    return day >= week.start && day <= week.end;
+                });
+                
+                let item = dataMingguIni.length > 0 ? dataMingguIni[dataMingguIni.length - 1] : null;
+
+                let rowHTML = `<tr class="row-minggu">`;
+                
+                if (index === 0) {
+                    rowHTML += `<td class="week-cell" rowspan="${listUPS.length}">${week.name}<br><small>(Tgl ${week.start}-${week.end})</small></td>`;
+                }
+
+                if (item) {
+                    let jamSimpel = formatJamSimpel(item.jam);
+                    let tglSimpel = formatTglSimpel(item.tanggal);
+                    let bebanInfo = (item.bebanS && item.bebanS !== "-") 
+                                  ? `${item.bebanR}% / ${item.bebanS}% / ${item.bebanT}%` 
+                                  : `${item.bebanR}%`;
+                    let imgTag = (item.foto && item.foto.length > 20) ? `<img src="${item.foto}">` : '';
+
+                    rowHTML += `
+                        <td style="text-align:left; font-weight:bold;">${ups.name}</td>
+                        <td>${tglSimpel}<br>${jamSimpel}</td>
+                        <td>${item.teknisi || '-'}</td>
+                        <td>${bebanInfo}</td>
+                        <td>${item.suhuUps}°C</td>
+                        <td>${item.suhuRuangan}°C</td>
+                        <td>${item.kondisiRuangan}</td>
+                        <td>${item.keterangan || '-'}</td>
+                        <td>${imgTag}</td>
+                    </tr>`;
+                } else {
+                    rowHTML += `
+                        <td style="text-align:left; font-weight:bold; color:#7f8c8d;">${ups.name}</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>`;
+                }
+                
+                tbody.innerHTML += rowHTML;
+            });
+        });
+
+        window.print();
+    }
+
+    window.onload = loadDataFromServer;
+</script>
+</body>
+</html>
