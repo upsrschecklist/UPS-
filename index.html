@@ -415,6 +415,7 @@
         document.getElementById('dropzoneBox').style.display = 'block';
     }
 
+    // LOGIKA PERHITUNGAN MINGGU DIMULAI DARI HARI MINGGU
     function getWeekPeriode(tglDb) {
         if (!tglDb) return "-";
         let y, m, d;
@@ -426,8 +427,14 @@
         
         let dateObj = new Date(y, m, d);
         let day = dateObj.getDay(); 
-        let start = new Date(dateObj); start.setDate(dateObj.getDate() - day); 
-        let end = new Date(start); end.setDate(end.getDate() + 6); 
+        
+        // MUNDUR KE HARI MINGGU TERDEKAT
+        let diff = day === 0 ? 0 : -day; 
+        
+        let start = new Date(dateObj); 
+        start.setDate(dateObj.getDate() + diff); 
+        let end = new Date(start); 
+        end.setDate(end.getDate() + 6); // Sabtu
         
         let fmt = (dt) => `${dt.getDate().toString().padStart(2,'0')}/${(dt.getMonth()+1).toString().padStart(2,'0')}/${dt.getFullYear()}`;
         return `${fmt(start)} s/d ${fmt(end)}`;
@@ -776,6 +783,7 @@
         });
     });
 
+    // LOGIKA CETAK PDF DIMULAI DARI HARI MINGGU PERTAMA DI BULAN TERSEBUT
     function printPDF() {
         const filterBulan = document.getElementById('filterBulan').value; 
         if(!filterBulan) return alert('Pilih bulan terlebih dahulu!');
@@ -786,32 +794,47 @@
         document.getElementById('printTitleHeader').innerText = `LAPORAN PEMERIKSAAN UPS MINGGUAN - ${activeGedung.toUpperCase()}`;
         document.getElementById('printSubtitle').innerText = `Periode Bulan: ${namaBulan}`;
 
-        let filteredData = globalData.filter(item => item.gedung === activeGedung && item.tanggal && item.tanggal.startsWith(filterBulan));
-        const listUPS = masterUPS[activeGedung];
+        // Ambil semua data gedung agar data lintas bulan tetap bisa ditarik
+        let filteredDataGedung = globalData.filter(item => item.gedung === activeGedung && item.tanggal);
         
+        const listUPS = masterUPS[activeGedung];
         let weeks = [];
-        let dateCursor = new Date(tahun, bulan - 1, 1);
-        let lastDayOfMonth = new Date(tahun, bulan, 0).getDate();
+        
+        let year = parseInt(tahun);
+        let month = parseInt(bulan) - 1; 
+        
+        // LOGIKA BARU: Cari hari Minggu (Sunday) PERTAMA di bulan yang dipilih
+        let currentStartDate = new Date(year, month, 1);
+        let startDay = currentStartDate.getDay();
+        
+        // Jika tanggal 1 bukan hari Minggu (0), maju ke hari Minggu terdekat
+        if (startDay !== 0) {
+            let daysToAdd = 7 - startDay;
+            currentStartDate.setDate(currentStartDate.getDate() + daysToAdd);
+        }
+        // Hasilnya: Jika 1 Agustus adalah Sabtu, maka "Minggu 1" otomatis dimulai hari Minggu tanggal 2.
 
         let weekCounter = 1;
-        while (dateCursor.getDate() <= lastDayOfMonth) {
-            let startDay = dateCursor.getDate();
-            
-            let tempDate = new Date(dateCursor);
-            while (tempDate.getDay() !== 6 && tempDate.getDate() < lastDayOfMonth && tempDate.getMonth() === parseInt(bulan) - 1) {
-                tempDate.setDate(tempDate.getDate() + 1);
-            }
-            let endDay = tempDate.getDate();
+        const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
+
+        // Looping pembuat baris minggu selama hari Minggunya masih jatuh di bulan yang bersangkutan
+        while (currentStartDate.getMonth() === month) {
+            let weekStart = new Date(currentStartDate);
+            let weekEnd = new Date(currentStartDate);
+            weekEnd.setDate(weekEnd.getDate() + 6); // Rentang 7 hari sampai Sabtu
+
+            let startStr = `${weekStart.getDate()} ${monthNames[weekStart.getMonth()]}`;
+            let endStr = `${weekEnd.getDate()} ${monthNames[weekEnd.getMonth()]}`;
 
             weeks.push({
                 name: `Minggu ${weekCounter}`,
-                start: startDay,
-                end: endDay
+                label: `(${startStr} - ${endStr})`,
+                startDate: weekStart,
+                endDate: weekEnd
             });
 
+            currentStartDate.setDate(currentStartDate.getDate() + 7); // Lanjut buat ke minggu depannya
             weekCounter++;
-            dateCursor = new Date(tahun, bulan - 1, endDay + 1);
-            if (dateCursor.getMonth() !== parseInt(bulan) - 1) break;
         }
 
         const tbody = document.getElementById('printTableBody');
@@ -819,10 +842,15 @@
 
         weeks.forEach(week => {
             listUPS.forEach((ups, index) => {
-                let dataMingguIni = filteredData.filter(item => {
+                let dataMingguIni = filteredDataGedung.filter(item => {
                     if (item.namaUps !== ups.name) return false;
-                    let day = parseInt(item.tanggal.split('-')[2]);
-                    return day >= week.start && day <= week.end;
+                    
+                    let itemDate = new Date(item.tanggal);
+                    itemDate.setHours(0,0,0,0);
+                    let ws = new Date(week.startDate); ws.setHours(0,0,0,0);
+                    let we = new Date(week.endDate); we.setHours(23,59,59,999);
+                    
+                    return itemDate >= ws && itemDate <= we;
                 });
                 
                 let item = dataMingguIni.length > 0 ? dataMingguIni[dataMingguIni.length - 1] : null;
@@ -830,7 +858,7 @@
                 let rowHTML = `<tr class="row-minggu">`;
                 
                 if (index === 0) {
-                    rowHTML += `<td class="week-cell" rowspan="${listUPS.length}">${week.name}<br><small>(Tgl ${week.start}-${week.end})</small></td>`;
+                    rowHTML += `<td class="week-cell" rowspan="${listUPS.length}">${week.name}<br><small style="font-size:7px; font-weight:normal;">${week.label}</small></td>`;
                 }
 
                 if (item) {
