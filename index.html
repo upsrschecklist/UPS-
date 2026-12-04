@@ -68,9 +68,6 @@
         .row-group { display: flex; gap: 12px; }
         .row-group > div { flex: 1; }
 
-        .toggle-unlock { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--danger); font-weight: 700; margin-top: 8px; cursor: pointer;}
-        .toggle-unlock input { width: auto; accent-color: var(--danger); }
-
         /* PILIHAN UNIT UPS ELEGAN (GRID CARD) */
         .ups-grid-container {
             display: grid;
@@ -78,6 +75,40 @@
             gap: 10px;
             margin-bottom: 8px;
         }
+        .ups-done-card {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 1.5px solid #86efac;
+            border-radius: 14px;
+            padding: 18px 16px;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(39, 174, 96, 0.1);
+        }
+        .ups-done-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ffffff;
+            color: var(--success);
+            border: 1px solid #bbf7d0;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .ups-done-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #14532d;
+            margin: 0 0 4px 0;
+        }
+        .ups-done-sub {
+            font-size: 12px;
+            color: #166534;
+            margin: 0;
+        }
+
         .ups-card-option {
             background: #fafbfc;
             border: 2px solid #dcdde1;
@@ -93,7 +124,7 @@
         }
         .ups-card-option:hover { border-color: var(--primary); background: var(--primary-light); }
         .ups-card-option.selected { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 4px 12px rgba(41, 128, 185, 0.2); }
-        .ups-card-option.checked-done { background: #eafaf1; border-color: #a9dfbf; opacity: 0.8; }
+        .ups-card-option.checked-done { background: #eafaf1; border-color: #a9dfbf; opacity: 0.85; }
         .ups-card-title { font-size: 13px; font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; }
         .ups-card-badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: #e0e0e0; color: #555; }
         .ups-card-option.selected .ups-card-badge { background: var(--primary); color: white; }
@@ -129,33 +160,114 @@
 
         button.btn-submit { width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 10px; font-size: 15px; cursor: pointer; font-weight: 800; margin-top: 12px; box-shadow: 0 4px 12px rgba(41, 128, 185, 0.3); transition: 0.2s;}
         button.btn-submit:hover { background: var(--primary-dark); transform: translateY(-1px); }
-        button:disabled { background: #bdc3c7; cursor: not-allowed; box-shadow: none; }
+        button:disabled { background: #bdc3c7; cursor: not-allowed; box-shadow: none; transform: none; }
         
         .action-box { background: #ebf5fb; padding: 20px; border-radius: 12px; margin-bottom: 25px; border: 1.5px solid var(--border-color); margin-top: 30px;}
         .btn-pdf { background: var(--primary-dark); margin-top: 10px; width: 100%; padding: 12px; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
         .btn-pdf:hover { background: #143d59; }
 
-        /* STATUS MINGGUAN (BERSIH) */
+        /* RINCIAN PERMINGGU */
         .status-mingguan-box { background: white; border: 1.5px solid var(--border-color); padding: 20px; border-radius: 14px; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
-        .status-mingguan-box h4 { margin-top: 0; margin-bottom: 15px; color: var(--primary-dark); text-align: center; font-size: 15px; border-bottom: 1.5px solid #f0f4f8; padding-bottom: 10px; font-weight: 800;}
-        .grid-status { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-        
-        .badge-elegan-bersih { 
-            padding: 10px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; text-align: center; border: 1.5px solid #e0e0e0; display: flex; align-items: center; justify-content: space-between; background: #fafbfc;
+        .weekly-breakdown-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
-        .badge-elegan-bersih.sudah { background: #eafaf1; color: var(--success); border-color: #a9dfbf; }
-        .badge-elegan-bersih.belum { background: #fdf2e9; color: var(--danger); border-color: #f5cba7; }
+        .weekly-breakdown-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 2px;
+        }
+        .week-summary-card {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 12px;
+            background: #f8fafc;
+        }
+        .week-summary-card.missed-week {
+            background: #fff8f8;
+            border-color: #f5b7b1;
+        }
+        .week-summary-card.complete-week {
+            background: #f4fbf7;
+            border-color: #a9dfbf;
+        }
+        .week-summary-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+        .week-summary-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+        .week-pill {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+        }
+        .week-pill.ok { background: #dcfce7; color: #166534; }
+        .week-pill.warn { background: #fee2e2; color: #991b1b; }
+        .week-pill.info { background: #dbeafe; color: #1e40af; }
+        .week-unit-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .week-unit-chip {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 7px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .week-unit-chip.done {
+            background: #eafaf1;
+            color: var(--success);
+            border-color: #a9dfbf;
+        }
+        .week-unit-chip.missing {
+            background: #fdf2e9;
+            color: var(--danger);
+            border-color: #f5cba7;
+        }
+        .week-unit-chip:hover {
+            filter: brightness(0.97);
+            transform: translateY(-1px);
+        }
 
         .week-header { background: var(--primary-dark); color: white; padding: 12px 16px; border-radius: 10px; margin-top: 25px; margin-bottom: 12px; font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
         
-        /* KARTU RIWAYAT DETAIL ELEGAN & KOMPLIT (DENGAN THUMBNAIL FOTO) */
-        .history-card { border: 1.5px solid var(--border-color); padding: 16px; border-radius: 12px; margin-bottom: 14px; background: white; font-size: 13px; box-shadow: 0 3px 10px rgba(0,0,0,0.03); }
-        .history-header { display: flex; justify-content: space-between; font-weight: 800; border-bottom: 1.5px solid #f0f4f8; padding-bottom: 8px; margin-bottom: 10px; color: var(--primary-dark); font-size: 14px;}
+        /* KARTU RIWAYAT DETAIL ELEGAN & KOMPLIT */
+        .history-card { border: 1.5px solid var(--border-color); padding: 16px; border-radius: 12px; margin-bottom: 14px; background: white; font-size: 13px; box-shadow: 0 3px 10px rgba(0,0,0,0.03); transition: border-color 0.15s ease; }
+        .history-card:hover { border-color: var(--primary); }
+        .history-card.has-alert { border-color: #e6b0aa; background: #fffafa; }
+        .history-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 800; border-bottom: 1.5px solid #f0f4f8; padding-bottom: 8px; margin-bottom: 10px; color: var(--primary-dark); font-size: 14px;}
         
         .history-card-body { display: flex; gap: 15px; align-items: flex-start; }
         .history-info { flex: 1; }
-        .history-thumb { width: 90px; height: 90px; border-radius: 8px; object-fit: cover; border: 1.5px solid #ddd; cursor: pointer; transition: 0.2s; box-shadow: 0 2px 6px rgba(0,0,0,0.08); flex-shrink: 0; }
-        .history-thumb:hover { opacity: 0.85; transform: scale(1.04); }
+        .history-photo-box { display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; }
+        .history-thumb { width: 92px; height: 92px; border-radius: 8px; object-fit: cover; border: 1.5px solid #ddd; cursor: pointer; transition: 0.2s; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+        .history-thumb:hover { opacity: 0.9; transform: scale(1.03); }
+        .photo-actions { display: flex; gap: 4px; width: 100%; }
+        .btn-photo-mini {
+            flex: 1; padding: 4px 6px; font-size: 10px; font-weight: 700; border-radius: 6px;
+            border: 1px solid #cbd5e1; background: #f8fafc; color: var(--primary-dark);
+            cursor: pointer; text-align: center; transition: 0.15s;
+        }
+        .btn-photo-mini:hover { background: var(--primary-light); border-color: var(--primary); }
+        .btn-photo-mini.download { background: var(--primary); color: white; border-color: var(--primary); }
+        .btn-photo-mini.download:hover { background: var(--primary-dark); }
 
         .history-grid-detail { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px; }
         @media(min-width: 450px) {
@@ -164,14 +276,58 @@
         .history-item-box { background: #f8fafc; padding: 10px 12px; border-radius: 10px; border: 1px solid #e2e8f0; font-size: 12px; }
         .history-item-box span { display: block; color: #64748b; font-size: 11px; font-weight: 700; text-transform: uppercase; margin-bottom: 2px; }
         .history-item-box strong { color: var(--text-main); font-size: 13px; font-weight: 700; }
+        .text-alert { color: var(--danger) !important; }
 
         .loading-text { text-align: center; color: #7f8c8d; font-style: italic; }
+
+        /* MODAL VIEWER GAMBAR & MODAL EDIT DATA */
+        .image-modal {
+            display: none; position: fixed; inset: 0; z-index: 9999;
+            background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(3px);
+            align-items: center; justify-content: center; padding: 16px;
+        }
+        .image-modal.show { display: flex; }
+        .image-modal-card {
+            background: #ffffff; border-radius: 14px; max-width: 540px; width: 100%;
+            overflow: hidden; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+            max-height: 92vh; display: flex; flex-direction: column;
+        }
+        .image-modal-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 16px; background: var(--primary-dark); color: #fff; font-size: 13px; font-weight: 700;
+        }
+        .btn-close-modal {
+            background: rgba(255, 255, 255, 0.16); color: #fff; border: none;
+            width: 30px; height: 30px; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer;
+        }
+        .btn-close-modal:hover { background: rgba(255, 255, 255, 0.28); }
+        .image-modal-body {
+            background: #0f172a; padding: 14px; text-align: center; max-height: 70vh; overflow: auto;
+        }
+        .image-modal-body.edit-body {
+            background: #ffffff; text-align: left; max-height: 72vh; padding: 16px;
+        }
+        .image-modal-body img {
+            max-width: 100%; max-height: 62vh; object-fit: contain; border-radius: 8px;
+        }
+        .image-modal-footer {
+            display: flex; gap: 10px; padding: 12px 16px; background: #f8fafc; border-top: 1px solid #e2e8f0;
+        }
+        .btn-modal-download {
+            flex: 1; padding: 10px 14px; background: var(--primary); color: #fff; border: none;
+            border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+        }
+        .btn-modal-download:hover { background: var(--primary-dark); }
+        .btn-modal-close {
+            padding: 10px 14px; background: #e2e8f0; color: #334155; border: none;
+            border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+        }
 
         #printArea { display: none; }
         
         @media print {
             body { background: white; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .container { display: none; } 
+            .container, .image-modal { display: none !important; } 
             #printArea { display: block !important; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #222222; width: 100% !important; box-sizing: border-box; }
             #printArea h2 { text-align: center; color: #1a5276 !important; margin: 0 0 1px 0; font-size: 12px; font-weight: 700; }
             #printSubtitle { text-align: center; font-style: italic; color: #555555 !important; margin: 0 0 5px 0; font-size: 9px; }
@@ -181,6 +337,7 @@
             #printArea tbody tr.row-minggu td.week-cell { background-color: #eaf2f8 !important; font-weight: bold; color: #1a5276 !important; }
             #printArea tbody tr:nth-child(even) { background-color: #f4f9fd !important; }
             #printArea img { max-height: 8mm !important; max-width: 100%; object-fit: contain; display: block; margin: auto; }
+            .print-note { margin-top: 4px; font-size: 7.5px; color: #444444; line-height: 1.3; }
             @page { size: A4 portrait; margin: 8mm 6mm; }
         }
     </style>
@@ -220,10 +377,6 @@
             <label>Pilih Unit UPS yang Dicek</label>
             <div id="upsGridContainer" class="ups-grid-container"></div>
             <input type="hidden" id="namaUps" required>
-            <label class="toggle-unlock">
-                <input type="checkbox" id="chkUnlock" onchange="updateUpsOptions()"> 
-                🔓 Tampilkan Semua UPS (Jika Ingin Cek Ulang/Ada Kendala)
-            </label>
         </div>
 
         <div class="phase-box" id="box3Phase">
@@ -312,6 +465,97 @@
     </div>
 </div>
 
+<!-- MODAL LIHAT & UNDUH GAMBAR -->
+<div class="image-modal" id="imageModal" onclick="handleModalBackdropClick(event, 'imageModal')">
+    <div class="image-modal-card">
+        <div class="image-modal-header">
+            <span id="modalImageTitle">Bukti Foto UPS</span>
+            <button type="button" class="btn-close-modal" onclick="closeImageModal()" title="Tutup">×</button>
+        </div>
+        <div class="image-modal-body">
+            <img id="modalImagePreview" src="" alt="Foto Bukti UPS">
+        </div>
+        <div class="image-modal-footer">
+            <button type="button" class="btn-modal-download" id="btnModalDownload" onclick="downloadActiveModalImage()">⬇️ Unduh Gambar</button>
+            <button type="button" class="btn-modal-close" onclick="closeImageModal()">Tutup</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL EDIT DATA RIWAYAT -->
+<div class="image-modal" id="editModal" onclick="handleModalBackdropClick(event, 'editModal')">
+    <div class="image-modal-card">
+        <div class="image-modal-header">
+            <span id="modalEditTitle">Edit Data Pengecekan UPS</span>
+            <button type="button" class="btn-close-modal" onclick="closeEditModal()" title="Tutup">×</button>
+        </div>
+        <form id="formEditHistory" class="image-modal-body edit-body" style="margin:0;">
+            <div class="row-group">
+                <div class="form-group">
+                    <label>Tanggal</label>
+                    <input type="date" id="editTanggal" required>
+                </div>
+                <div class="form-group">
+                    <label>Jam</label>
+                    <input type="time" id="editJam" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Nama Teknisi</label>
+                <input type="text" id="editTeknisi" required>
+            </div>
+            <div id="editBox3Phase" class="row-group" style="display:none;">
+                <div class="form-group">
+                    <label>Beban R (%)</label>
+                    <input type="number" step="0.1" id="editBebanR3">
+                </div>
+                <div class="form-group">
+                    <label>Beban S (%)</label>
+                    <input type="number" step="0.1" id="editBebanS">
+                </div>
+                <div class="form-group">
+                    <label>Beban T (%)</label>
+                    <input type="number" step="0.1" id="editBebanT">
+                </div>
+            </div>
+            <div id="editBox1Phase" class="form-group" style="display:none;">
+                <label>Total Beban 1 Phasa (%)</label>
+                <input type="number" step="0.1" id="editBeban1">
+            </div>
+            <div class="row-group">
+                <div class="form-group">
+                    <label>Suhu UPS (°C)</label>
+                    <input type="number" step="0.1" id="editSuhuUps" required>
+                </div>
+                <div class="form-group">
+                    <label>Suhu Ruangan (°C)</label>
+                    <input type="number" step="0.1" id="editSuhuRuangan" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Kondisi Ruangan</label>
+                <select id="editKondisiRuangan" required>
+                    <option value="Bersih & Aman">Bersih & Aman</option>
+                    <option value="Kotor / Berdebu">Kotor / Berdebu</option>
+                    <option value="Panas / AC Bermasalah">Panas / AC Bermasalah</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Keterangan / Kendala</label>
+                <textarea id="editKeterangan" rows="2"></textarea>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+                <label>Ganti Foto (Opsional)</label>
+                <input type="file" id="editFotoFile" accept="image/*" onchange="handleEditPhotoChange(this)" style="padding:8px; background:#fff;">
+            </div>
+        </form>
+        <div class="image-modal-footer">
+            <button type="submit" form="formEditHistory" class="btn-modal-download" id="btnSaveEdit">💾 Simpan Perubahan</button>
+            <button type="button" class="btn-modal-close" onclick="closeEditModal()">Batal</button>
+        </div>
+    </div>
+</div>
+
 <div id="printArea">
     <div>
         <h2>RS HERMINA SOLO</h2>
@@ -325,7 +569,7 @@
                 <th style="width: 15%;">Nama Unit UPS</th>
                 <th style="width: 10%;">Tgl & Jam</th>
                 <th style="width: 10%;">Teknisi</th>
-                <th style="width: 13%;">Beban (%)<br><small>R / S / T</small></th>
+                <th style="width: 13%;">Beban (%)<br><small>R / S / T atau 1 Phasa</small></th>
                 <th style="width: 7%;">Suhu UPS</th>
                 <th style="width: 7%;">Suhu Rgn</th>
                 <th style="width: 10%;">Kondisi Ruangan</th>
@@ -335,19 +579,26 @@
         </thead>
         <tbody id="printTableBody"></tbody>
     </table>
+    <div class="print-note">
+        <strong>Keterangan Beban:</strong> Unit <strong>3 Phasa</strong> menampilkan beban per jalur (R / S / T). Unit <strong>1 Phasa</strong> (seperti UPS Server &amp; UPS KTK) hanya memiliki 1 jalur beban, sehingga angka yang tertulis merupakan <strong>total beban unit</strong> (bukan per fasa).
+    </div>
 </div>
 
 <script>
-    // ⬇️ MASUKKAN URL GOOGLE SCRIPT ANDA DI SINI ⬇️
     const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycby9VgBS68KP2nuGQiucSWt_B0dVVLFAg_tE_Ag7t0NchEGM5LvC7ufBhf5nofKBZ5c3/exec";
     
     let globalData = [];
+    let historyPhotoEntries = [];
     let activeGedung = "Gedung Lama"; 
     let currentPhase = 3;
     let daftarSudahDicek = [];
     let base64Compressed = "";
     let selectedUpsName = "";
     let upsPhases = {};
+    let modalPhotoSrc = "";
+    let modalPhotoFilename = "foto-ups.jpg";
+    let editingRecordIndex = -1;
+    let editPhotoBase64 = "";
 
     const masterUPS = {
         "Gedung Lama": [
@@ -361,10 +612,272 @@
         ]
     };
 
-    document.getElementById('tanggal').valueAsDate = new Date();
-    const now = new Date();
-    document.getElementById('jam').value = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
-    document.getElementById('filterBulan').value = now.getFullYear() + '-' + (now.getMonth() + 1).toString().padStart(2, '0');
+    const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
+
+    function getLocalDateString(dateObj = new Date()) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+    }
+
+    function getLocalTimeString(dateObj = new Date()) {
+        const h = String(dateObj.getHours()).padStart(2, '0');
+        const min = String(dateObj.getMinutes()).padStart(2, '0');
+        return `${h}:${min}`;
+    }
+
+    function parseLocalDate(tglDb) {
+        if (!tglDb) return null;
+        let clean = String(tglDb).trim();
+        if (clean.includes('T')) clean = clean.split('T')[0];
+        if (clean.includes(' ')) clean = clean.split(' ')[0];
+
+        if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
+            const [y, m, d] = clean.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+        if (/^\d{2}\/\d{2}\/\d{4}$/.test(clean)) {
+            const [d, m, y] = clean.split('/').map(Number);
+            return new Date(y, m - 1, d);
+        }
+
+        const parsed = new Date(clean);
+        if (isNaN(parsed.getTime())) return null;
+        return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+    }
+
+    function setDefaultDateTime() {
+        const now = new Date();
+        document.getElementById('tanggal').value = getLocalDateString(now);
+        document.getElementById('jam').value = getLocalTimeString(now);
+        if (!document.getElementById('filterBulan').value) {
+            document.getElementById('filterBulan').value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        }
+    }
+
+    setDefaultDateTime();
+
+    function buildPhotoFilename(upsName, tglDb) {
+        const safeUps = (upsName || 'UPS')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '');
+        const dt = parseLocalDate(tglDb);
+        const datePart = dt ? getLocalDateString(dt) : getLocalDateString(new Date());
+        return `${safeUps}_${datePart}.jpg`;
+    }
+
+    function openImageModalByIndex(idx) {
+        const entry = historyPhotoEntries[idx];
+        if (!entry || !entry.src) return;
+
+        modalPhotoSrc = entry.src;
+        modalPhotoFilename = entry.filename;
+
+        document.getElementById('modalImageTitle').innerText = entry.title || 'Bukti Foto UPS';
+        document.getElementById('modalImagePreview').src = entry.src;
+        document.getElementById('imageModal').classList.add('show');
+    }
+
+    function closeImageModal() {
+        document.getElementById('imageModal').classList.remove('show');
+        document.getElementById('modalImagePreview').src = "";
+        modalPhotoSrc = "";
+    }
+
+    function handleModalBackdropClick(event, modalId) {
+        if (event.target.id === modalId) {
+            if (modalId === 'imageModal') closeImageModal();
+            if (modalId === 'editModal') closeEditModal();
+        }
+    }
+
+    function triggerFileDownload(href, filename) {
+        const link = document.createElement('a');
+        link.href = href;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    function downloadPhotoByIndex(idx) {
+        const entry = historyPhotoEntries[idx];
+        if (!entry || !entry.src) return;
+        downloadPhotoSource(entry.src, entry.filename);
+    }
+
+    function downloadActiveModalImage() {
+        if (!modalPhotoSrc) return;
+        downloadPhotoSource(modalPhotoSrc, modalPhotoFilename);
+    }
+
+    function downloadPhotoSource(src, filename) {
+        if (src.startsWith('data:')) {
+            try {
+                const parts = src.split(',');
+                const mimeMatch = parts[0].match(/:(.*?);/);
+                const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+                const byteString = atob(parts[1]);
+                const ab = new ArrayBuffer(byteString.length);
+                const ia = new Uint8Array(ab);
+                for (let i = 0; i < byteString.length; i++) {
+                    ia[i] = byteString.charCodeAt(i);
+                }
+                const blob = new Blob([ab], { type: mime });
+                const blobUrl = URL.createObjectURL(blob);
+                triggerFileDownload(blobUrl, filename);
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+                return;
+            } catch (err) {
+                triggerFileDownload(src, filename);
+                return;
+            }
+        }
+
+        fetch(src)
+            .then(resp => resp.blob())
+            .then(blob => {
+                const blobUrl = URL.createObjectURL(blob);
+                triggerFileDownload(blobUrl, filename);
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+            })
+            .catch(() => {
+                window.open(src, '_blank', 'noopener,noreferrer');
+            });
+    }
+
+    function getUpsPhase(upsName) {
+        const all = [...masterUPS["Gedung Lama"], ...masterUPS["Gedung Baru"]];
+        const found = all.find(u => u.name === upsName);
+        return found ? found.phase : 3;
+    }
+
+    function compressFileToBase64(file, callback) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const targetWidth = 400;
+                canvas.width = targetWidth;
+                canvas.height = Math.round((img.height / img.width) * targetWidth);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                callback(canvas.toDataURL('image/jpeg', 0.6));
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function handleEditPhotoChange(input) {
+        if (input.files && input.files[0]) {
+            compressFileToBase64(input.files[0], function(compressed) {
+                editPhotoBase64 = compressed;
+            });
+        }
+    }
+
+    function openEditModal(globalIdx) {
+        const item = globalData[globalIdx];
+        if (!item) return;
+
+        editingRecordIndex = globalIdx;
+        editPhotoBase64 = item.foto || "";
+
+        const dt = parseLocalDate(item.tanggal) || new Date();
+        document.getElementById('modalEditTitle').innerText = `Edit: ${item.namaUps}`;
+        document.getElementById('editTanggal').value = getLocalDateString(dt);
+        document.getElementById('editJam').value = formatJamSimpel(item.jam) !== "-" ? formatJamSimpel(item.jam) : getLocalTimeString(new Date());
+        document.getElementById('editTeknisi').value = item.teknisi || "";
+        document.getElementById('editSuhuUps').value = item.suhuUps ?? "";
+        document.getElementById('editSuhuRuangan').value = item.suhuRuangan ?? "";
+        document.getElementById('editKondisiRuangan').value = item.kondisiRuangan || "Bersih & Aman";
+        document.getElementById('editKeterangan').value = item.keterangan || "";
+        document.getElementById('editFotoFile').value = "";
+
+        const isThreePhase = item.bebanS && item.bebanS !== "-";
+        if (isThreePhase) {
+            document.getElementById('editBox3Phase').style.display = 'flex';
+            document.getElementById('editBox1Phase').style.display = 'none';
+            document.getElementById('editBebanR3').value = item.bebanR ?? "";
+            document.getElementById('editBebanS').value = item.bebanS ?? "";
+            document.getElementById('editBebanT').value = item.bebanT ?? "";
+        } else {
+            document.getElementById('editBox3Phase').style.display = 'none';
+            document.getElementById('editBox1Phase').style.display = 'block';
+            document.getElementById('editBeban1').value = item.bebanR ?? "";
+        }
+
+        document.getElementById('editModal').classList.add('show');
+    }
+
+    function closeEditModal() {
+        document.getElementById('editModal').classList.remove('show');
+        editingRecordIndex = -1;
+        editPhotoBase64 = "";
+    }
+
+    document.getElementById('formEditHistory').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (editingRecordIndex < 0 || !globalData[editingRecordIndex]) return;
+
+        const existing = globalData[editingRecordIndex];
+        const isThreePhase = existing.bebanS && existing.bebanS !== "-";
+        const updated = {
+            ...existing,
+            tanggal: document.getElementById('editTanggal').value,
+            jam: document.getElementById('editJam').value,
+            teknisi: document.getElementById('editTeknisi').value,
+            bebanR: isThreePhase ? document.getElementById('editBebanR3').value : document.getElementById('editBeban1').value,
+            bebanS: isThreePhase ? document.getElementById('editBebanS').value : "-",
+            bebanT: isThreePhase ? document.getElementById('editBebanT').value : "-",
+            suhuUps: document.getElementById('editSuhuUps').value,
+            suhuRuangan: document.getElementById('editSuhuRuangan').value,
+            kondisiRuangan: document.getElementById('editKondisiRuangan').value,
+            keterangan: document.getElementById('editKeterangan').value,
+            foto: editPhotoBase64 || existing.foto || ""
+        };
+
+        const btnSave = document.getElementById('btnSaveEdit');
+        btnSave.disabled = true;
+        btnSave.innerText = "⏳ Menyimpan...";
+
+        globalData[editingRecordIndex] = updated;
+        updateUpsOptions();
+        renderHistory();
+        closeEditModal();
+
+        if (URL_GOOGLE_SCRIPT && URL_GOOGLE_SCRIPT !== "GANTI_DENGAN_URL_ANDA_DI_SINI") {
+            fetch(URL_GOOGLE_SCRIPT, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify({ ...updated, action: 'update' })
+            }).catch(() => {});
+        }
+
+        btnSave.disabled = false;
+        btnSave.innerText = "💾 Simpan Perubahan";
+    });
+
+    function jumpToFillMissing(upsName, targetDateStr) {
+        const dt = parseLocalDate(targetDateStr) || new Date();
+        document.getElementById('tanggal').value = getLocalDateString(dt);
+        document.getElementById('jam').value = getLocalTimeString(new Date());
+        selectedUpsName = upsName;
+        updateUpsOptions();
+        selectUpsCard(upsName, getUpsPhase(upsName));
+        document.getElementById('formPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeImageModal();
+            closeEditModal();
+        }
+    });
 
     function setPhotoSource(mode) {
         const inputFoto = document.getElementById('foto');
@@ -387,24 +900,12 @@
 
     function previewImage(input) {
         if (input.files && input.files[0]) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    const ctx = canvas.getContext('2d');
-                    canvas.width = 400; 
-                    canvas.height = (img.height / img.width) * 400;
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    base64Compressed = canvas.toDataURL('image/jpeg', 0.6);
-
-                    document.getElementById('imgPreview').src = base64Compressed;
-                    document.getElementById('dropzoneBox').style.display = 'none';
-                    document.getElementById('previewContainer').style.display = 'block';
-                };
-                img.src = e.target.result;
-            }
-            reader.readAsDataURL(input.files[0]);
+            compressFileToBase64(input.files[0], function(compressed) {
+                base64Compressed = compressed;
+                document.getElementById('imgPreview').src = base64Compressed;
+                document.getElementById('dropzoneBox').style.display = 'none';
+                document.getElementById('previewContainer').style.display = 'block';
+            });
         }
     }
 
@@ -415,59 +916,103 @@
         document.getElementById('dropzoneBox').style.display = 'block';
     }
 
-    // LOGIKA PERHITUNGAN MINGGU DIMULAI DARI HARI MINGGU
+    function getMonthWeeks(year, month) {
+        const weeks = [];
+        const currentStartDate = new Date(year, month, 1);
+        const startDay = currentStartDate.getDay();
+
+        if (startDay !== 0) {
+            currentStartDate.setDate(currentStartDate.getDate() + (7 - startDay));
+        }
+
+        let weekCounter = 1;
+        while (currentStartDate.getMonth() === month) {
+            const weekStart = new Date(currentStartDate.getFullYear(), currentStartDate.getMonth(), currentStartDate.getDate());
+            const weekEnd = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + 6);
+
+            const startShort = `${weekStart.getDate()} ${MONTH_SHORT[weekStart.getMonth()]}`;
+            const endShort = `${weekEnd.getDate()} ${MONTH_SHORT[weekEnd.getMonth()]}`;
+            const fmt = (dt) => `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}/${dt.getFullYear()}`;
+
+            weeks.push({
+                weekNumber: weekCounter,
+                weekName: `Minggu ${weekCounter}`,
+                shortRange: `(${startShort} - ${endShort})`,
+                periode: `${fmt(weekStart)} s/d ${fmt(weekEnd)}`,
+                startDate: weekStart,
+                endDate: weekEnd
+            });
+
+            currentStartDate.setDate(currentStartDate.getDate() + 7);
+            weekCounter++;
+        }
+
+        return weeks;
+    }
+
+    function getMonthWeekMeta(dateObj) {
+        if (!dateObj) return null;
+        const year = dateObj.getFullYear();
+        const month = dateObj.getMonth();
+        const weeks = getMonthWeeks(year, month);
+        const matched = weeks.find(w => dateObj >= w.startDate && dateObj <= w.endDate);
+        if (matched) {
+            return {
+                ...matched,
+                monthKey: `${year}-${String(month + 1).padStart(2, '0')}`,
+                monthTitle: `${matched.weekName} (${MONTH_SHORT[month]} ${year})`
+            };
+        }
+
+        const day = dateObj.getDay();
+        const diff = day === 0 ? 0 : -day;
+        const start = new Date(year, month, dateObj.getDate() + diff);
+        const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
+        const fmt = (dt) => `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')}/${dt.getFullYear()}`;
+        return {
+            weekNumber: 0,
+            weekName: "Awal Bulan",
+            shortRange: `(${start.getDate()} ${MONTH_SHORT[start.getMonth()]} - ${end.getDate()} ${MONTH_SHORT[end.getMonth()]})`,
+            periode: `${fmt(start)} s/d ${fmt(end)}`,
+            startDate: start,
+            endDate: end,
+            monthKey: `${year}-${String(month + 1).padStart(2, '0')}`,
+            monthTitle: `Awal Bulan (${MONTH_SHORT[month]} ${year})`
+        };
+    }
+
     function getWeekPeriode(tglDb) {
-        if (!tglDb) return "-";
-        let y, m, d;
-        if (tglDb.includes('T')) tglDb = tglDb.split('T')[0];
-        if (tglDb.includes('-')) {
-            let p = tglDb.split('-');
-            y = parseInt(p[0]); m = parseInt(p[1])-1; d = parseInt(p[2]);
-        } else return tglDb;
-        
-        let dateObj = new Date(y, m, d);
-        let day = dateObj.getDay(); 
-        
-        // MUNDUR KE HARI MINGGU TERDEKAT
-        let diff = day === 0 ? 0 : -day; 
-        
-        let start = new Date(dateObj); 
-        start.setDate(dateObj.getDate() + diff); 
-        let end = new Date(start); 
-        end.setDate(end.getDate() + 6); // Sabtu
-        
-        let fmt = (dt) => `${dt.getDate().toString().padStart(2,'0')}/${(dt.getMonth()+1).toString().padStart(2,'0')}/${dt.getFullYear()}`;
-        return `${fmt(start)} s/d ${fmt(end)}`;
+        const meta = getMonthWeekMeta(parseLocalDate(tglDb));
+        return meta ? meta.periode : "-";
     }
 
     function formatTglSimpel(tglDb) {
-        if (!tglDb) return "-";
-        if (tglDb.includes('T')) tglDb = tglDb.split('T')[0];
-        if (tglDb.includes('-')) {
-            const parts = tglDb.split('-');
-            if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
-        }
-        return tglDb;
+        const dateObj = parseLocalDate(tglDb);
+        if (!dateObj) return "-";
+        return `${String(dateObj.getDate()).padStart(2, '0')}/${String(dateObj.getMonth() + 1).padStart(2, '0')}/${dateObj.getFullYear()}`;
     }
 
     function formatJamSimpel(jamDb) {
         if (!jamDb) return "-";
-        if (jamDb.includes('T') || jamDb.includes('1899')) {
-            const dateObj = new Date(jamDb);
-            return `${dateObj.getHours().toString().padStart(2, '0')}:${dateObj.getMinutes().toString().padStart(2, '0')}`;
+        const str = String(jamDb);
+        if (str.includes('T') || str.includes('1899')) {
+            const dateObj = new Date(str);
+            if (!isNaN(dateObj.getTime())) {
+                return `${String(dateObj.getHours()).padStart(2, '0')}:${String(dateObj.getMinutes()).padStart(2, '0')}`;
+            }
         }
-        if (jamDb.split(':').length === 3) {
-            const parts = jamDb.split(':');
-            return `${parts[0]}:${parts[1]}`;
+        const match = str.match(/(\d{1,2}):(\d{2})/);
+        if (match) {
+            return `${String(match[1]).padStart(2, '0')}:${match[2]}`;
         }
-        return jamDb;
+        return str;
     }
 
     function perbaruiDaftarSudahDicek() {
         const inputTgl = document.getElementById('tanggal').value;
         const periodeDipilih = getWeekPeriode(inputTgl);
         
-        let dataMingguIni = globalData.filter(item => 
+        const dataMingguIni = globalData.filter(item => 
             item.gedung === activeGedung && 
             getWeekPeriode(item.tanggal) === periodeDipilih
         );
@@ -479,10 +1024,9 @@
         perbaruiDaftarSudahDicek();
 
         const gridContainer = document.getElementById('upsGridContainer');
-        const unlockChk = document.getElementById('chkUnlock').checked;
         gridContainer.innerHTML = '';
         
-        let daftarUps = masterUPS[activeGedung];
+        const daftarUps = masterUPS[activeGedung];
         let firstAvailable = "";
         let adaSisa = false;
 
@@ -490,24 +1034,24 @@
 
         daftarUps.forEach(ups => {
             upsPhases[ups.name] = ups.phase;
-            let isDone = daftarSudahDicek.includes(ups.name);
+            const isDone = daftarSudahDicek.includes(ups.name);
 
-            if (!unlockChk && isDone) {
-                return; 
+            if (isDone) {
+                return;
             }
             
             adaSisa = true;
             if (!firstAvailable) firstAvailable = ups.name;
 
-            let card = document.createElement('div');
+            const card = document.createElement('div');
             let cardClass = "ups-card-option";
-            if (isDone) cardClass += " checked-done";
             if (selectedUpsName === ups.name) cardClass += " selected";
             
             card.className = cardClass;
+            card.dataset.upsName = ups.name;
             card.innerHTML = `
                 <div class="ups-card-title">${ups.name.replace('UPS ', '')}</div>
-                <div class="ups-card-badge">${isDone ? '✅ Selesai' : ups.phase + ' Phase'}</div>
+                <div class="ups-card-badge">${ups.phase} Phase</div>
             `;
             
             card.onclick = function() {
@@ -517,15 +1061,22 @@
             gridContainer.appendChild(card);
         });
 
-        if (!adaSisa && !unlockChk) {
-            gridContainer.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: var(--success); font-weight: bold; padding: 10px;">✅ Semua UPS Telah Selesai Dicek Minggu Ini!</div>`;
+        if (!adaSisa) {
+            const periodeAktif = getWeekPeriode(document.getElementById('tanggal').value);
+            gridContainer.innerHTML = `
+                <div class="ups-done-card">
+                    <div class="ups-done-badge">✅ Tuntas Minggu Ini</div>
+                    <div class="ups-done-title">Semua UPS Telah Selesai Dicek!</div>
+                    <div class="ups-done-sub">${activeGedung} • Periode ${periodeAktif} (${daftarUps.length}/${daftarUps.length} unit)</div>
+                </div>
+            `;
             document.getElementById('namaUps').value = "";
             document.getElementById('btnSubmit').disabled = true;
             document.getElementById('box3Phase').style.display = 'none';
             document.getElementById('box1Phase').style.display = 'none';
         } else {
             document.getElementById('btnSubmit').disabled = false;
-            if (!selectedUpsName || (!unlockChk && daftarSudahDicek.includes(selectedUpsName))) {
+            if (!selectedUpsName || daftarSudahDicek.includes(selectedUpsName)) {
                 selectUpsCard(firstAvailable, upsPhases[firstAvailable]);
             } else {
                 selectUpsCard(selectedUpsName, upsPhases[selectedUpsName]);
@@ -540,7 +1091,7 @@
 
         const cards = document.querySelectorAll('.ups-card-option');
         cards.forEach(c => {
-            if (c.innerText.includes(name.replace('UPS ', ''))) {
+            if (c.dataset.upsName === name) {
                 c.classList.add('selected');
             } else {
                 c.classList.remove('selected');
@@ -550,7 +1101,7 @@
         const box3 = document.getElementById('box3Phase');
         const box1 = document.getElementById('box1Phase');
         
-        if(phase === 3) {
+        if (phase === 3) {
             box3.style.display = 'block';
             box1.style.display = 'none';
             document.getElementById('bebanR3').required = true;
@@ -573,111 +1124,202 @@
         document.getElementById('btnGdBaru').className = gedung === "Gedung Baru" ? "tab-btn active" : "tab-btn";
         document.getElementById('labelFilterBulan').innerText = `Unduh Laporan PDF - ${gedung}`;
         
-        document.getElementById('chkUnlock').checked = false; 
         selectedUpsName = "";
         updateUpsOptions();
         renderHistory();
     }
 
     function loadDataFromServer() {
-        if(URL_GOOGLE_SCRIPT === "GANTI_DENGAN_URL_ANDA_DI_SINI") {
-            document.getElementById('statusInfo').innerText = "⚠️ URL Google Script Belum Dimasukkan!";
-            document.getElementById('statusInfo').style.color = "red";
+        const statusEl = document.getElementById('statusInfo');
+        if (!URL_GOOGLE_SCRIPT || URL_GOOGLE_SCRIPT === "GANTI_DENGAN_URL_ANDA_DI_SINI") {
+            statusEl.innerText = "⚠️ URL Google Script Belum Dimasukkan!";
+            statusEl.style.color = "red";
             return;
         }
+
+        statusEl.style.color = "";
+        statusEl.innerText = "Mengambil data dari server... 🔄";
 
         fetch(URL_GOOGLE_SCRIPT)
             .then(response => response.json())
             .then(data => {
-                globalData = data;
+                globalData = Array.isArray(data) ? data : [];
                 updateUpsOptions();
                 renderHistory();
-                document.getElementById('statusInfo').innerText = "✔️ Terhubung dengan Server (Google Sheets)";
+                statusEl.innerText = "✔️ Terhubung dengan Server (Google Sheets)";
             })
-            .catch(error => {
-                document.getElementById('statusInfo').innerText = "❌ Gagal memuat data. Cek koneksi internet.";
-                document.getElementById('statusInfo').style.color = "red";
+            .catch(() => {
+                statusEl.innerText = "❌ Gagal memuat data. Cek koneksi internet.";
+                statusEl.style.color = "red";
             });
+    }
+
+    function isAbnormalEntry(item) {
+        const suhuUps = parseFloat(item.suhuUps);
+        const suhuRgn = parseFloat(item.suhuRuangan);
+        const kondisiAman = item.kondisiRuangan === "Bersih & Aman";
+        return (!isNaN(suhuUps) && suhuUps >= 40) || (!isNaN(suhuRgn) && suhuRgn >= 28) || !kondisiAman || Boolean(item.keterangan && item.keterangan.trim());
+    }
+
+    function buildMonthWeeklyBreakdown(filteredByGedung, listTargetUps, targetYear, targetMonth) {
+        const nowLocal = parseLocalDate(getLocalDateString(new Date())) || new Date();
+        const monthWeeks = getMonthWeeks(targetYear, targetMonth);
+        return monthWeeks.map(wk => {
+            const itemsInWeek = filteredByGedung.filter(item => {
+                const dt = parseLocalDate(item.tanggal);
+                return dt && dt >= wk.startDate && dt <= wk.endDate;
+            });
+            const doneCount = listTargetUps.filter(u => itemsInWeek.some(d => d.namaUps === u.name)).length;
+            const isPast = wk.endDate < new Date(nowLocal.getFullYear(), nowLocal.getMonth(), nowLocal.getDate());
+            const isMissedPast = isPast && doneCount < listTargetUps.length;
+            return {
+                ...wk,
+                items: itemsInWeek,
+                doneCount,
+                totalCount: listTargetUps.length,
+                isMissedPast
+            };
+        });
     }
 
     function renderHistory() {
         const container = document.getElementById('historyContainer');
         container.innerHTML = '';
-        
-        let filteredByGedung = globalData.filter(item => item.gedung === activeGedung);
-        filteredByGedung.forEach(item => item.periode = getWeekPeriode(item.tanggal));
+        historyPhotoEntries = [];
 
-        const todayStr = new Date().toISOString().split('T')[0]; 
-        const periodeMingguIni = getWeekPeriode(todayStr);
-        const dataMingguIni = filteredByGedung.filter(item => item.periode === periodeMingguIni);
+        const nowLocal = parseLocalDate(getLocalDateString(new Date())) || new Date();
+        const filterVal = document.getElementById('filterBulan').value || `${nowLocal.getFullYear()}-${String(nowLocal.getMonth() + 1).padStart(2, '0')}`;
+        const [yStr, mStr] = filterVal.split('-');
+        const targetYear = parseInt(yStr, 10);
+        const targetMonth = parseInt(mStr, 10) - 1;
+        const namaBulanDipilih = new Date(targetYear, targetMonth, 1).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
         
+        const filteredWithIndex = globalData
+            .map((item, idx) => ({ ...item, _globalIdx: idx }))
+            .filter(item => item.gedung === activeGedung)
+            .map(item => {
+                const dt = parseLocalDate(item.tanggal);
+                const meta = getMonthWeekMeta(dt);
+                return {
+                    ...item,
+                    _parsedDate: dt,
+                    periode: meta ? meta.periode : "-",
+                    weekLabelFull: meta ? `${meta.weekName} ${meta.shortRange}` : "-"
+                };
+            });
+
         const listTargetUps = masterUPS[activeGedung];
+        const weeklySummaries = buildMonthWeeklyBreakdown(filteredWithIndex, listTargetUps, targetYear, targetMonth);
         
         let htmlStatus = `
             <div class="status-mingguan-box">
-                <h4>📊 Status Pengecekan Minggu Ini<br><small style="font-weight:normal; color:#555;">(Periode: ${periodeMingguIni})</small></h4>
-                <div class="grid-status">
+                <div class="weekly-breakdown-list" style="margin-top:0; border-top:none; padding-top:0;">
+                    <div class="weekly-breakdown-title">🗓️ Rincian Perminggu • ${namaBulanDipilih} (${activeGedung})</div>
         `;
-        
-        listTargetUps.forEach(ups => {
-            let matchedData = dataMingguIni.find(d => d.namaUps === ups.name);
-            let isChecked = !!matchedData;
-            let badgeClass = isChecked ? "sudah" : "belum";
-            let statusText = isChecked ? "Selesai" : "Belum Dicek";
-            let icon = isChecked ? "✅" : "⏳";
+        weeklySummaries.forEach(wk => {
+            const startStr = getLocalDateString(wk.startDate);
+            const cardStateClass = wk.isMissedPast ? "missed-week" : (wk.doneCount === wk.totalCount ? "complete-week" : "");
+            const pillClass = wk.isMissedPast ? "warn" : (wk.doneCount === wk.totalCount ? "ok" : "info");
+            const pillText = wk.isMissedPast
+                ? `⚠️ Kurang (${wk.doneCount}/${wk.totalCount})`
+                : `${wk.doneCount}/${wk.totalCount} Selesai`;
+
+            let chipsHtml = `<div class="week-unit-chips">`;
+            listTargetUps.forEach(ups => {
+                const foundRec = wk.items.find(d => d.namaUps === ups.name);
+                if (foundRec) {
+                    chipsHtml += `<button type="button" class="week-unit-chip done" onclick="openEditModal(${foundRec._globalIdx})" title="Klik untuk edit data">✅ ${ups.name.replace('UPS ', '')}</button>`;
+                } else {
+                    chipsHtml += `<button type="button" class="week-unit-chip missing" onclick="jumpToFillMissing('${ups.name.replace(/'/g, "\\'")}', '${startStr}')" title="Klik untuk isi pengecekan">⏳ ${ups.name.replace('UPS ', '')} (Isi)</button>`;
+                }
+            });
+            chipsHtml += `</div>`;
 
             htmlStatus += `
-                <div class="badge-elegan-bersih ${badgeClass}">
-                    <span>${icon} <b>${ups.name.replace('UPS ', '')}</b></span>
-                    <span style="font-size:10px; font-weight:700;">${statusText}</span>
+                <div class="week-summary-card ${cardStateClass}">
+                    <div class="week-summary-top">
+                        <span class="week-summary-label">${wk.weekName} ${wk.shortRange}</span>
+                        <span class="week-pill ${pillClass}">${pillText}</span>
+                    </div>
+                    ${chipsHtml}
                 </div>
             `;
         });
         htmlStatus += `</div></div>`;
         container.innerHTML += htmlStatus;
 
-        if(filteredByGedung.length === 0) {
-            container.innerHTML += `<p class="loading-text">Belum ada riwayat pengecekan untuk ${activeGedung}.</p>`;
+        const dataBulanDipilih = filteredWithIndex.filter(item =>
+            item._parsedDate &&
+            item._parsedDate.getFullYear() === targetYear &&
+            item._parsedDate.getMonth() === targetMonth
+        );
+
+        if (dataBulanDipilih.length === 0) {
+            container.innerHTML += `<p class="loading-text">Belum ada data riwayat untuk ${namaBulanDipilih} (${activeGedung}).</p>`;
             return;
         }
 
-        filteredByGedung.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+        dataBulanDipilih.sort((a, b) => {
+            const da = a._parsedDate?.getTime() || 0;
+            const db = b._parsedDate?.getTime() || 0;
+            return db - da;
+        });
         
         const groupedData = {};
         const orderedPeriods = [];
 
-        filteredByGedung.forEach(item => {
-            if(!groupedData[item.periode]) {
-                groupedData[item.periode] = [];
-                orderedPeriods.push(item.periode);
+        dataBulanDipilih.forEach(item => {
+            const groupKey = `${item.weekLabelFull} • ${item.periode}`;
+            if (!groupedData[groupKey]) {
+                groupedData[groupKey] = [];
+                orderedPeriods.push(groupKey);
             }
-            groupedData[item.periode].push(item);
+            groupedData[groupKey].push(item);
         });
 
-        orderedPeriods.slice(0, 5).forEach(periode => {
-            let itemsInWeek = groupedData[periode];
+        orderedPeriods.forEach(groupKey => {
+            const itemsInWeek = groupedData[groupKey];
+            const uniqueUnitsDone = new Set(itemsInWeek.map(d => d.namaUps)).size;
             container.innerHTML += `
                 <div class="week-header">
-                    <span>📅 Periode: ${periode}</span>
-                    <span style="font-size: 11px; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 6px;">${itemsInWeek.length}/${listTargetUps.length} Unit Selesai</span>
+                    <span>📅 ${groupKey}</span>
+                    <span style="font-size: 11px; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 6px;">${uniqueUnitsDone}/${listTargetUps.length} Unit Selesai</span>
                 </div>
             `;
 
             itemsInWeek.forEach(item => {
-                let tglSimpel = formatTglSimpel(item.tanggal);
-                let jamSimpel = formatJamSimpel(item.jam);
+                const tglSimpel = formatTglSimpel(item.tanggal);
+                const jamSimpel = formatJamSimpel(item.jam);
+                const abnormal = isAbnormalEntry(item);
+                const suhuUpsAlert = parseFloat(item.suhuUps) >= 40 ? 'text-alert' : '';
+                const suhuRgnAlert = parseFloat(item.suhuRuangan) >= 28 ? 'text-alert' : '';
+                const kondisiAlert = item.kondisiRuangan !== "Bersih & Aman" ? 'text-alert' : '';
                 
-                let bebanHtml = "";
-                if (item.bebanS && item.bebanS !== "-") {
-                    bebanHtml = `R: <strong>${item.bebanR}%</strong> | S: <strong>${item.bebanS}%</strong> | T: <strong>${item.bebanT}%</strong>`;
-                } else {
-                    bebanHtml = `Total Beban: <strong>${item.bebanR}%</strong>`;
+                const bebanHtml = (item.bebanS && item.bebanS !== "-")
+                    ? `R: <strong>${item.bebanR}%</strong> | S: <strong>${item.bebanS}%</strong> | T: <strong>${item.bebanT}%</strong>`
+                    : `Total Beban (1 Phasa): <strong>${item.bebanR}%</strong>`;
+
+                let photoSectionHtml = `<span style="font-size:11px; color:#aaa; font-style:italic;">Tanpa Foto</span>`;
+                if (item.foto && String(item.foto).length > 10) {
+                    const photoIndex = historyPhotoEntries.length;
+                    historyPhotoEntries.push({
+                        src: item.foto,
+                        title: `${item.namaUps} (${tglSimpel} ${jamSimpel})`,
+                        filename: buildPhotoFilename(item.namaUps, item.tanggal)
+                    });
+                    photoSectionHtml = `
+                        <div class="history-photo-box">
+                            <img src="${item.foto}" class="history-thumb" alt="Foto ${item.namaUps}" onclick="openImageModalByIndex(${photoIndex})" title="Ketuk untuk memperbesar foto">
+                            <div class="photo-actions">
+                                <button type="button" class="btn-photo-mini" onclick="openImageModalByIndex(${photoIndex})" title="Lihat Gambar">Lihat</button>
+                                <button type="button" class="btn-photo-mini download" onclick="downloadPhotoByIndex(${photoIndex})" title="Unduh Gambar">Unduh</button>
+                            </div>
+                        </div>
+                    `;
                 }
 
-                let imgElement = item.foto ? `<img src="${item.foto}" class="history-thumb" alt="Foto" onclick="window.open('${item.foto}')" title="Ketuk untuk perbesar foto">` : `<span style="font-size:11px; color:#aaa; font-style:italic;">Tanpa Foto</span>`;
-
                 container.innerHTML += `
-                    <div class="history-card">
+                    <div class="history-card ${abnormal ? 'has-alert' : ''}">
                         <div class="history-header">
                             <span>⚡ ${item.namaUps}</span>
                             <span style="font-weight:normal; font-size:12px; color:#555;">${tglSimpel} - ${jamSimpel} WIB</span>
@@ -694,18 +1336,18 @@
                                     </div>
                                     <div class="history-item-box">
                                         <span>Suhu Operasional</span>
-                                        <strong>UPS: ${item.suhuUps}°C | Rgn: ${item.suhuRuangan}°C</strong>
+                                        <strong>UPS: <span class="${suhuUpsAlert}">${item.suhuUps}°C</span> | Rgn: <span class="${suhuRgnAlert}">${item.suhuRuangan}°C</span></strong>
                                     </div>
                                     <div class="history-item-box" style="grid-column: 1 / -1;">
                                         <span>Kondisi Ruangan</span>
-                                        <strong>${item.kondisiRuangan}</strong>
+                                        <strong class="${kondisiAlert}">${item.kondisiRuangan}</strong>
                                     </div>
                                 </div>
 
                                 ${item.keterangan ? `<div style="color: var(--danger); background: #fadbd8; padding: 6px 10px; border-radius: 6px; font-weight: 600; font-size:11px;">⚠️ Kendala: ${item.keterangan}</div>` : ''}
                             </div>
                             <div>
-                                ${imgElement}
+                                ${photoSectionHtml}
                             </div>
                         </div>
                     </div>
@@ -714,20 +1356,22 @@
         });
     }
 
+    document.getElementById('filterBulan').addEventListener('change', renderHistory);
+
     document.getElementById('formPanel').addEventListener('submit', function(e) {
         e.preventDefault();
         
-        if(!base64Compressed) {
+        if (!base64Compressed) {
             return alert('Harap ambil atau unggah bukti foto terlebih dahulu!');
         }
 
-        let upsTarget = document.getElementById('namaUps').value;
-        if(!upsTarget) {
+        const upsTarget = document.getElementById('namaUps').value;
+        if (!upsTarget) {
             return alert('Silakan pilih unit UPS terlebih dahulu!');
         }
 
         let bebanR, bebanS, bebanT;
-        if(currentPhase === 3) {
+        if (currentPhase === 3) {
             bebanR = document.getElementById('bebanR3').value;
             bebanS = document.getElementById('bebanS').value;
             bebanT = document.getElementById('bebanT').value;
@@ -738,14 +1382,15 @@
         }
 
         const btn = document.getElementById('btnSubmit');
+        const currentTeknisi = document.getElementById('teknisi').value;
         btn.innerText = "⏳ Sedang mengirim data...";
         btn.disabled = true;
 
-        const data = {
+        const payload = {
             gedung: activeGedung,
             tanggal: document.getElementById('tanggal').value,
             jam: document.getElementById('jam').value,
-            teknisi: document.getElementById('teknisi').value,
+            teknisi: currentTeknisi,
             namaUps: upsTarget,
             bebanR: bebanR,
             bebanS: bebanS,
@@ -760,101 +1405,65 @@
         fetch(URL_GOOGLE_SCRIPT, {
             method: 'POST',
             mode: 'no-cors',
-            body: JSON.stringify(data)
+            body: JSON.stringify(payload)
         })
         .then(() => {
+            globalData.push(payload);
             alert(`Berhasil! Data Pengecekan UPS ${activeGedung} tersimpan.`);
             document.getElementById('formPanel').reset();
-            document.getElementById('tanggal').valueAsDate = new Date();
-            document.getElementById('chkUnlock').checked = false;
+            document.getElementById('teknisi').value = currentTeknisi;
+            setDefaultDateTime();
             selectedUpsName = "";
             resetFoto();
             setPhotoSource('kamera');
+            updateUpsOptions();
+            renderHistory();
             btn.innerText = "🚀 Simpan Data Pengecekan UPS";
             btn.disabled = false;
             
-            document.getElementById('historyContainer').innerHTML = '<p class="loading-text">Memperbarui riwayat dari server...</p>';
             setTimeout(loadDataFromServer, 2000); 
         })
-        .catch(error => {
+        .catch(() => {
             alert('Gagal mengirim data. Pastikan ada sinyal internet.');
             btn.innerText = "🚀 Simpan Data Pengecekan UPS";
             btn.disabled = false;
         });
     });
 
-    // LOGIKA CETAK PDF DIMULAI DARI HARI MINGGU PERTAMA DI BULAN TERSEBUT
     function printPDF() {
         const filterBulan = document.getElementById('filterBulan').value; 
-        if(!filterBulan) return alert('Pilih bulan terlebih dahulu!');
+        if (!filterBulan) return alert('Pilih bulan terlebih dahulu!');
         
         const [tahun, bulan] = filterBulan.split('-');
-        const namaBulan = new Date(tahun, bulan - 1).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
+        const year = parseInt(tahun, 10);
+        const month = parseInt(bulan, 10) - 1;
+        const namaBulan = new Date(year, month, 1).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
         
         document.getElementById('printTitleHeader').innerText = `LAPORAN PEMERIKSAAN UPS MINGGUAN - ${activeGedung.toUpperCase()}`;
         document.getElementById('printSubtitle').innerText = `Periode Bulan: ${namaBulan}`;
 
-        // Ambil semua data gedung agar data lintas bulan tetap bisa ditarik
-        let filteredDataGedung = globalData.filter(item => item.gedung === activeGedung && item.tanggal);
-        
+        const filteredDataGedung = globalData.filter(item => item.gedung === activeGedung && item.tanggal);
         const listUPS = masterUPS[activeGedung];
-        let weeks = [];
-        
-        let year = parseInt(tahun);
-        let month = parseInt(bulan) - 1; 
-        
-        // LOGIKA BARU: Cari hari Minggu (Sunday) PERTAMA di bulan yang dipilih
-        let currentStartDate = new Date(year, month, 1);
-        let startDay = currentStartDate.getDay();
-        
-        // Jika tanggal 1 bukan hari Minggu (0), maju ke hari Minggu terdekat
-        if (startDay !== 0) {
-            let daysToAdd = 7 - startDay;
-            currentStartDate.setDate(currentStartDate.getDate() + daysToAdd);
-        }
-        // Hasilnya: Jika 1 Agustus adalah Sabtu, maka "Minggu 1" otomatis dimulai hari Minggu tanggal 2.
-
-        let weekCounter = 1;
-        const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
-
-        // Looping pembuat baris minggu selama hari Minggunya masih jatuh di bulan yang bersangkutan
-        while (currentStartDate.getMonth() === month) {
-            let weekStart = new Date(currentStartDate);
-            let weekEnd = new Date(currentStartDate);
-            weekEnd.setDate(weekEnd.getDate() + 6); // Rentang 7 hari sampai Sabtu
-
-            let startStr = `${weekStart.getDate()} ${monthNames[weekStart.getMonth()]}`;
-            let endStr = `${weekEnd.getDate()} ${monthNames[weekEnd.getMonth()]}`;
-
-            weeks.push({
-                name: `Minggu ${weekCounter}`,
-                label: `(${startStr} - ${endStr})`,
-                startDate: weekStart,
-                endDate: weekEnd
-            });
-
-            currentStartDate.setDate(currentStartDate.getDate() + 7); // Lanjut buat ke minggu depannya
-            weekCounter++;
-        }
+        const weeks = getMonthWeeks(year, month).map(w => ({
+            name: w.weekName,
+            label: w.shortRange,
+            startDate: w.startDate,
+            endDate: w.endDate
+        }));
 
         const tbody = document.getElementById('printTableBody');
         tbody.innerHTML = '';
 
         weeks.forEach(week => {
             listUPS.forEach((ups, index) => {
-                let dataMingguIni = filteredDataGedung.filter(item => {
+                const dataMingguIni = filteredDataGedung.filter(item => {
                     if (item.namaUps !== ups.name) return false;
-                    
-                    let itemDate = new Date(item.tanggal);
-                    itemDate.setHours(0,0,0,0);
-                    let ws = new Date(week.startDate); ws.setHours(0,0,0,0);
-                    let we = new Date(week.endDate); we.setHours(23,59,59,999);
-                    
-                    return itemDate >= ws && itemDate <= we;
+                    const itemDate = parseLocalDate(item.tanggal);
+                    if (!itemDate) return false;
+                    return itemDate >= week.startDate && itemDate <= week.endDate;
                 });
                 
-                let item = dataMingguIni.length > 0 ? dataMingguIni[dataMingguIni.length - 1] : null;
-
+                const item = dataMingguIni.length > 0 ? dataMingguIni[dataMingguIni.length - 1] : null;
                 let rowHTML = `<tr class="row-minggu">`;
                 
                 if (index === 0) {
@@ -862,12 +1471,12 @@
                 }
 
                 if (item) {
-                    let jamSimpel = formatJamSimpel(item.jam);
-                    let tglSimpel = formatTglSimpel(item.tanggal);
-                    let bebanInfo = (item.bebanS && item.bebanS !== "-") 
-                                  ? `${item.bebanR}% / ${item.bebanS}% / ${item.bebanT}%` 
-                                  : `${item.bebanR}%`;
-                    let imgTag = (item.foto && item.foto.length > 20) ? `<img src="${item.foto}">` : '';
+                    const jamSimpel = formatJamSimpel(item.jam);
+                    const tglSimpel = formatTglSimpel(item.tanggal);
+                    const bebanInfo = (item.bebanS && item.bebanS !== "-")
+                        ? `${item.bebanR}% / ${item.bebanS}% / ${item.bebanT}%`
+                        : `${item.bebanR}%<br><small style="font-size:6.5px; color:#444;">(1 Phasa Total)</small>`;
+                    const imgTag = (item.foto && item.foto.length > 20) ? `<img src="${item.foto}">` : '';
 
                     rowHTML += `
                         <td style="text-align:left; font-weight:bold;">${ups.name}</td>
